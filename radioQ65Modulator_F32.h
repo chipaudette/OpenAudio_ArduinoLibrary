@@ -91,7 +91,6 @@
 
 #include "Arduino.h"
 #include "AudioStream_F32.h"
-#include "OpenAudio_ArduinoLibrary.h"
 #include <math.h>
 
 #define Q65_NUM_SYMBOLS   85     // Channel symbols
@@ -243,7 +242,7 @@ public:
 
    virtual void update(void);
 
-private:
+protected:
    float32_t sampleRateHz = AUDIO_SAMPLE_RATE_EXACT;
    uint32_t  fsInt = 44100;
    float32_t kp = 512.0f/AUDIO_SAMPLE_RATE_EXACT;  // Phase units per Hz per sample
