@@ -1,4 +1,3 @@
-
 #include <AudioAlignLR_F32.h>
 #include <AudioStream_F32.h>
 #include <AudioControlSGTL5000_Extended.h>
@@ -65,6 +64,7 @@
 #include "AudioFilterEqualizer_F32.h"
 #include "AudioFilterFIRGeneral_F32.h"
 #include "radioCWModulator_F32.h"
+#include "AudioAnalyzeMorse_F32.h"
 #include "radioCESSBtransmit_F32.h"
 #include "radioCESSB_Z_transmit_F32.h"
 #include "radioVoiceClipper_F32.h"
@@ -74,6 +74,8 @@
 #include "radioFT8Demodulator_F32.h"
 #include "RadioFMDiscriminator_F32.h"
 #include "radioNoiseBlanker_F32.h"
+#include "radioQ65Modulator_F32.h"
+#include "radioQ65ModulatorFading_F32.h"
 #include "synth_sin_cos_f32.h"
 #include "UART_F32.h"
 // #include "USB_Audio_F32.h" Include this separately if needed. Then in IDE Tools>USB Type>Audio
