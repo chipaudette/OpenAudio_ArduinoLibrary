@@ -44,7 +44,7 @@
  *   t         Toggle transmit on/off
  *   0 to 3    Select message
  *   A to E    Submode
- *   q w e r   T/R period 15, 30, 60, 120 s
+ *   q w e r y T/R period 15, 30, 60, 120, 300 s
  *   + -       Sync tone frequency up/down 50 Hz
  *   x         Cancel the current transmission
  *   i         Print modulator information
@@ -64,14 +64,13 @@
  *   c         Spectrum source: signal + noise (default) or signal only
  *   l<n>      Spectrum printout lowest frequency, Hz, e.g. l800
  *   h<n>      Spectrum printout highest frequency, Hz, e.g. h1400
- *   b         Spectrum window: Hann (default) or Blackman-Harris
  *
  * SPECTRUM ANALYZER
  * The output (or the modulator alone) is copied by AudioRecordQueue_F32
  * into loop(), decimated by D = fs/6000 (8 at 48 kHz) to 6 kHz with a
  * 241-tap Kaiser FIR low-pass (flat to 2.4 kHz, > 80 dB down from 3.6 kHz,
  * so nothing aliases below 2.4 kHz), and analyzed by a 4096-point FFT
- * with a Hann or Blackman-Harris window.  Bins are 6000/4096 = 1.465 Hz
+ * with a Hann window.  Bins are 6000/4096 = 1.465 Hz
  * apart.  One FFT covers 0.683 s.  Averages use 50% overlap (Welch), so n averages take
  * (n+1)*0.341 s.  The FFT runs in loop(), not in the audio interrupt.
  *
@@ -80,15 +79,12 @@
  * Lines starting with # are comments (header and summary).  Power is
  * per bin, dB relative to a sine wave of amplitude 1.0, so a steady sine
  * of amplitude A reads 20*log10(A) dB at its peak (less up to 1.42 dB
- * Hann, 0.83 dB Blackman-Harris, for a tone between bins).
+ * for a tone between bins).
  *
- * Windows, selected with b:
- *   Hann              Sidelobes -31 dB, falling 18 dB/octave.  Main lobe
- *                     +/-2 bins.  Noise bandwidth (ENBW) 1.50 bins.
- *   Blackman-Harris   4-term, minimum sidelobe, -92 dB.  Main lobe
- *                     +/-4 bins (+/-5.9 Hz).  ENBW 2.00 bins.
- * The ENBW is calculated from the window in use, and the levels and
- * SNR summary allow for it.
+ * The Hann window has sidelobes of -31 dB, falling 18 dB/octave, a main
+ * lobe of +/-2 bins and a noise bandwidth (ENBW) of 1.50 bins.  The ENBW
+ * is calculated from the window, and the levels and SNR summary allow
+ * for it.
  *
  * The summary gives the noise in 2500 Hz and the SNR measured from the
  * spectrum.  The signal band is the Q65 bandwidth, plus Doppler offset
@@ -146,10 +142,7 @@ int32_t  lastPeriodSent = -1;
 // ---------------- Spectrum analyzer ----------------
 #define FFT_N         4096
 #define DEC_TAPS_MAX  481             // 30*D + 1, D up to 16 (96 kHz)
-#define WIN_HANN      0
-#define WIN_BH        1
 float    winENBW = 1.5f;              // Equivalent noise bandwidth, bins
-int      winType = WIN_HANN;
 
 int      decimD = 8;                  // Decimation factor
 int      decTaps = 241;
@@ -192,27 +185,18 @@ float besselI0(float x) {
    return sum;
    }
 
-// Fill fftWin[] for the selected window, and find its sum and ENBW
-void setWindow(int _type) {
-   winType = _type;
+// Fill fftWin[] with the Hann window, and find its sum and ENBW
+void setWindow(void) {
    double s1 = 0.0, s2 = 0.0;
    for(int n=0; n<FFT_N; n++)
       {
       float x = 2.0f*PI*(float)n/(float)FFT_N;
-      if(winType == WIN_BH)    // 4-term Blackman-Harris, -92 dB sidelobes
-         fftWin[n] = 0.35875f - 0.48829f*cosf(x) + 0.14128f*cosf(2.0f*x)
-                     - 0.01168f*cosf(3.0f*x);
-      else                     // Hann
-         fftWin[n] = 0.5f*(1.0f - cosf(x));
+      fftWin[n] = 0.5f*(1.0f - cosf(x));
       s1 += fftWin[n];
       s2 += fftWin[n]*fftWin[n];
       }
    winSum = (float)s1;
    winENBW = (float)((double)FFT_N*s2/(s1*s1));
-   }
-
-const char* windowName(void) {
-   return (winType == WIN_BH) ? "Blackman-Harris" : "Hann";
    }
 
 // Design the decimation filter and FFT window.  Call once in setup().
@@ -240,7 +224,7 @@ void setupSpectrum(void) {
       }
    for(int n=0; n<decTaps; n++)
       hDec[n] /= sum;                              // Unity gain at DC
-   setWindow(winType);
+   setWindow();
    }
 
 // Start a capture.  The queue stays off except while capturing.
@@ -348,9 +332,9 @@ void printSpectrum(void) {
       name, Q65Mod1.getSyncFrequency(), snr_dB, Q65Mod1.getDopplerSpread_Hz(),
       Q65Mod1.getSpreadShape()==Q65_SPREAD_GAUSS ? "Gaussian" : "Lorentzian",
       Q65Mod1.getRicianK(), Q65Mod1.getDopplerOffset_Hz(), Q65Mod1.getDopplerRate_HzPerSec());
-   Serial.printf("# Source %s  noise %s  averages %d  fs %.1f Hz  bin %.4f Hz  %s window ENBW %.2f bins\n",
+   Serial.printf("# Source %s  noise %s  averages %d  fs %.1f Hz  bin %.4f Hz  Hann window ENBW %.2f bins\n",
       specSigOnly ? "signal only" : "signal+noise", noiseOn ? "ON" : "OFF",
-      nAveDone, fsDec, binHz, windowName(), winENBW);
+      nAveDone, fsDec, binHz, winENBW);
    Serial.printf("# Power per bin, dB re sine of amplitude 1.0. Expected noise per bin %.2f dB\n",
       dB10(noiseBinExp/ref));
    Serial.println("# freq_Hz\tdB");
@@ -430,15 +414,15 @@ void printSettings(void) {
    Serial.print("Spectrum source: "); Serial.print(specSigOnly ? "signal only" : "signal + noise");
    Serial.print("  printout ");   Serial.print(specLow_Hz, 0);
    Serial.print(" to ");          Serial.print(specHigh_Hz, 0);
-   Serial.print(" Hz  window ");  Serial.println(windowName());
+   Serial.println(" Hz");
    }
 
 void printHelp(void) {
    Serial.println("? help  = zero clock  t tx on/off  0-3 message  A-E submode");
-   Serial.println("q/w/e/r period 15/30/60/120  +/- freq  x cancel  i info");
+   Serial.println("q/w/e/r/y period 15/30/60/120/300  +/- freq  x cancel  i info");
    Serial.println("> < SNR +/-1 dB  ] [ SNR +/-5 dB  s<n> set SNR (e.g. s-24)  n noise on/off");
    Serial.println("d<n> spread Hz  g shape  k<n> Rician K  o<n> offset Hz  p<n> drift Hz/s  f fading info");
-   Serial.println("a<n> spectrum, n averages (a0 = next whole Tx)  c source  l<n> h<n> printout range Hz  b window");
+   Serial.println("a<n> spectrum, n averages (a0 = next whole Tx)  c source  l<n> h<n> printout range Hz");
    printSettings();
    }
 
@@ -524,16 +508,14 @@ void loop(void) {
                                         printSettings(); }
       else if(c == 'l')               { specLow_Hz = Serial.parseFloat(); printSettings(); }
       else if(c == 'h')               { specHigh_Hz = Serial.parseFloat(); printSettings(); }
-      else if(c == 'b')               { if(!specActive) setWindow(winType==WIN_HANN ? WIN_BH : WIN_HANN);
-                                        else Serial.println("Busy, change not made");
-                                        printSettings(); }
-      else if((c >= 'A' && c <= 'E') || c=='q' || c=='w' || c=='e' || c=='r')
+      else if((c >= 'A' && c <= 'E') || c=='q' || c=='w' || c=='e' || c=='r' || c=='y')
          {
          bool ok;
          if(c == 'q')       ok = Q65Mod1.setPeriod(15);
          else if(c == 'w')  ok = Q65Mod1.setPeriod(30);
          else if(c == 'e')  ok = Q65Mod1.setPeriod(60);
          else if(c == 'r')  ok = Q65Mod1.setPeriod(120);
+         else if(c == 'y')  ok = Q65Mod1.setPeriod(300);
          else               ok = Q65Mod1.setSubmode(c);
          if(!ok && busy)    Serial.println("Busy, change not made");
          lastPeriodSent = -1;

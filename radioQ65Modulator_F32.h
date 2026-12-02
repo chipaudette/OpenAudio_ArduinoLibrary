@@ -7,7 +7,7 @@
  *
  * Modeled on radioFT8Modulator_F32 by Bob Larkin W7PUA.
  *
- * Copyright (c) 2026
+ * Copyright (c) 2026   Bob Larkin
  * Portions Copyright (c) 2018 Karlis Goba (77-bit message packing, see
  * radioFT8Modulator_F32.h)
  *
@@ -40,6 +40,17 @@
  *   Modulator/Modulator.cpp             start delay, phase continuous FSK
  * The protocol constants used here (sync pattern, generator matrix, CRC
  * polynomial, symbol rates) are taken from those files.
+ * 
+ * Author note: This Q65 Receive Class exists because of the huge
+ * contribution of the WSJT-X listed above
+ * and all those that have contributed to the project.  This class
+ * is not original in concept or implementation as it sits upon the
+ * 2026 version of the Open WSJT-X source code.  This implementation
+ * was directed and specified by W7PUA but the details were crafted, for
+ * the most part by Anthropic's Claude program.  W7PUA is the test person
+ * for the program and takes responsibility for implementation errors! 
+ * But, that in turn is limited by the above license!!
+ *
  *
  * NOTES:
  * 1 - Q65 signal.  85 symbols: 22 sync symbols (tone 0) at fixed positions
@@ -54,6 +65,7 @@
  *        30 s   3600   3.333 Hz  25.50 s
  *        60 s   7200   1.667 Hz  51.00 s
  *       120 s  16000   0.750 Hz 113.33 s
+ *       300 s  41472   0.289 Hz 293.76 s
  *
  * 3 - Submodes A, B, C, D, E multiply the tone spacing by 1, 2, 4, 8, 16.
  *     Tone spacing = 2^submode * baud.  Occupied bandwidth = 65 * spacing.
@@ -65,8 +77,8 @@
  * 5 - Timing.  Like the FT8 class, this class does not keep absolute time.
  *     Call sendData() at the moment the transmission should start; output
  *     starts with the next 128-sample block.  WSJT-X starts Q65 audio
- *     0.5 sec into the T/R period for 15 and 30 s, and 1.0 sec for 60 and
- *     120 s.  getTxDelay_ms() returns that value for use by the INO.
+ *     0.5 sec into the T/R period for 15 and 30 s, and 1.0 sec for 60,
+ *     120 and 300 s.  getTxDelay_ms() returns that value for use by the INO.
  *     This class does not control PTT.
  *
  * 6 - Sample rate.  Any sample rate can be used. Symbol boundaries are
@@ -152,7 +164,7 @@ public:
    // Same as setSyncFrequency(), for consistency with the FT8 class.
    void frequency(float32_t _f0)  { setSyncFrequency(_f0); }
 
-   // T/R period in seconds: 15, 30, 60 or 120.  Returns false, and makes no
+   // T/R period in seconds: 15, 30, 60, 120 or 300.  Returns false, and makes no
    // change, if the value is not supported or a transmission is active.
    bool setPeriod(uint16_t _seconds) {
       if(q65Transmit) return false;
@@ -162,6 +174,7 @@ public:
          case 30:   nsps = 3600;  break;
          case 60:   nsps = 7200;  break;
          case 120:  nsps = 16000; break;
+         case 300:  nsps = 41472; break;
          default:   return false;
          }
       periodSec = _seconds;

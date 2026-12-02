@@ -76,6 +76,8 @@
 #include "radioNoiseBlanker_F32.h"
 #include "radioQ65Modulator_F32.h"
 #include "radioQ65ModulatorFading_F32.h"
+#include "radioQ65Demodulator_F32.h"
+#include "radioQ65Decoder.h"
 #include "synth_sin_cos_f32.h"
 #include "UART_F32.h"
 // #include "USB_Audio_F32.h" Include this separately if needed. Then in IDE Tools>USB Type>Audio

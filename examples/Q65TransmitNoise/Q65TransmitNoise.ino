@@ -33,7 +33,7 @@
  *   t         Toggle transmit on/off
  *   0 to 3    Select message
  *   A to E    Submode
- *   q w e r   T/R period 15, 30, 60, 120 s
+ *   q w e r y T/R period 15, 30, 60, 120, 300 s
  *   + -       Sync tone frequency up/down 50 Hz
  *   x         Cancel the current transmission
  *   i         Print modulator information
@@ -117,7 +117,7 @@ void printSettings(void) {
 
 void printHelp(void) {
    Serial.println("? help  = zero clock  t tx on/off  0-3 message  A-E submode");
-   Serial.println("q/w/e/r period 15/30/60/120  +/- freq  x cancel  i info");
+   Serial.println("q/w/e/r/y period 15/30/60/120/300  +/- freq  x cancel  i info");
    Serial.println("> < SNR +/-1 dB  ] [ SNR +/-5 dB  s<n> set SNR (e.g. s-24)  n noise on/off");
    printSettings();
    }
@@ -162,13 +162,14 @@ void loop(void) {
       else if(c == '[')               { setSNR(snr_dB - 5.0f); printSettings(); }
       else if(c == 's')               { setSNR((float)Serial.parseInt()); printSettings(); }
       else if(c == 'n')               { setNoise(!noiseOn); printSettings(); }
-      else if((c >= 'A' && c <= 'E') || c=='q' || c=='w' || c=='e' || c=='r')
+      else if((c >= 'A' && c <= 'E') || c=='q' || c=='w' || c=='e' || c=='r' || c=='y')
          {
          bool ok;
          if(c == 'q')       ok = Q65Mod1.setPeriod(15);
          else if(c == 'w')  ok = Q65Mod1.setPeriod(30);
          else if(c == 'e')  ok = Q65Mod1.setPeriod(60);
          else if(c == 'r')  ok = Q65Mod1.setPeriod(120);
+         else if(c == 'y')  ok = Q65Mod1.setPeriod(300);
          else               ok = Q65Mod1.setSubmode(c);
          if(!ok && busy)    Serial.println("Busy, change not made");
          lastPeriodSent = -1;

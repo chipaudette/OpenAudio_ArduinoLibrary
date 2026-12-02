@@ -1,0 +1,68 @@
+/*
+ * Q65Plan_example.txt    Test plan file for Q65Loopback.ino, on an SD card
+ *
+ * Copy this file to the root of an SD card, rename it as you like (for
+ * example sweep1.txt), edit it, and in the Serial Monitor type
+ *        l sweep1.txt
+ * with the run stopped.  The plan is checked and printed as a table.  If
+ * there is any error, the errors are listed with their line numbers and
+ * the plan in use is kept.  'l' alone loads Q65Plan.txt, 'd' lists the
+ * files on the card, and 'h' goes back to the plan compiled in from
+ * Q65LoopbackPlan.h.  Then press '=' to start the run, as usual.
+ *
+ * The format is the same as Q65LoopbackPlan.h, so lines can be copied
+ * between the two files.  The settings and the entry columns mean the
+ * same as there; see the notes at the top of Q65LoopbackPlan.h.
+ *
+ * RULES
+ *  - Comments: // to the end of a line, or between slash-star and
+ *    star-slash, as in this block.  Blank lines are ignored.
+ *  - Settings, one per line:   name = value
+ *    "const int" etc. in front and ";" at the end are allowed, so the
+ *    lines from Q65LoopbackPlan.h can be copied in as they are.
+ *    Any setting left out takes the value compiled into the INO.
+ *  - Entries, one per line, in braces, with 16 values separated by
+ *    commas, in this order:
+ *      period_s, submode, nTx, everyPeriod, message, f0_Hz, snr_dB,
+ *      spread_Hz, shape, ricianK, offset_Hz, drift_HzPerSec,
+ *      maxAP, listDecode, averaging, fTol_Hz
+ *    - submode         'A' to 'E' (the quotes are optional)
+ *    - everyPeriod, listDecode, averaging    true or false (or 1 or 0)
+ *    - message         RANDOM_MESSAGE, or a message in double quotes,
+ *                      such as "VE7NX W7PUA CN84" (37 characters at most)
+ *    - shape           Q65_SPREAD_GAUSS or Q65_SPREAD_LORENTZ
+ *    A comma after the closing brace is optional.
+ *  - Up to 100 entries.  They are run in order.
+ *  - The lines "Q65LoopTest testPlan[] = {" and "};" from the .h file
+ *    are allowed but not needed.
+ */
+
+// UTC time when '=' will be pressed.  Hour -1 for time since '=' only.
+clockZeroUTC_hour = -1
+clockZeroUTC_min  =  0
+
+randomSeedQ65 = 12345
+defaultMyCall = "W7PUA"
+
+//  period sub- nTx every   message              f0      SNR   spread  shape              K    offset drift   maxAP list   avg    fTol
+//  s      mode     Period                       Hz      dB    Hz                              Hz     Hz/s                         Hz
+
+// ---- EXAMPLES, for reference.  Remove the // to use one.
+// Q65-60A, fixed message, no fading, near the decode threshold, no AP
+// {  60,  'A', 50, false, "VE7NX W7PUA CN84",  1000.0, -26.0,  0.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
+// The same with AP 3, list decoding and averaging, as WSJT-X in a QSO
+// {  60,  'A', 50, false, "VE7NX W7PUA CN84",  1000.0, -28.0,  0.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    3, true,  true,   50.0 },
+// Q65-60A, random messages, 10 Hz Gaussian Doppler spread, Rayleigh fading
+// {  60,  'A', 50, false, RANDOM_MESSAGE,      1000.0, -24.0, 10.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
+// Q65-30B, every period, 5 Hz spread with -10 Hz offset and 0.2 Hz/s drift
+// {  30,  'B', 50, true,  RANDOM_MESSAGE,      1500.0, -20.0,  5.0, Q65_SPREAD_GAUSS,  0.0,-10.0, 0.2,    0, false, false, 100.0 },
+// Q65-300A, fixed message, 0.5 Hz Lorentzian spread as in WSJT-X q65sim
+// { 300,  'A', 20, true,  "VE7NX W7PUA CN84",  1000.0, -32.0,  0.5, Q65_SPREAD_LORENTZ,0.0,  0.0, 0.0,    0, false, false,  50.0 },
+// ---- END OF EXAMPLES
+
+// ---- ACTIVE ENTRIES, run in order.  Edit these.
+// A short SNR sweep, Q65-15B, random messages, 10 Hz spread, every period
+   {  15,  'B', 25, true,  RANDOM_MESSAGE,      1000.0, -17.0,  10.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
+   {  15,  'B', 25, true,  RANDOM_MESSAGE,      1000.0, -18.0,  10.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
+   {  15,  'B', 25, true,  RANDOM_MESSAGE,      1000.0, -19.0,  10.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
+   {  15,  'B', 25, true,  RANDOM_MESSAGE,      1000.0, -20.0,  10.0, Q65_SPREAD_GAUSS,  0.0,  0.0, 0.0,    0, false, false,  50.0 },
