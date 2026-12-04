@@ -42,6 +42,9 @@ DMAMEM __attribute__((aligned(32))) static float32_t i2s_tx_buffer[AUDIO_BLOCK_S
 
 void AudioOutputI2SQuad_F32::begin()
 {
+#if defined(__IMXRT1062__)
+   // Teensy 4.x only (SAI1 registers).  On Teensy 3.x this class compiles
+   // but does nothing, so that the library builds for Teensy 3.x.
     // Configure most of the I2S.
     AudioOutputI2SQuad_F32::config_i2s(sample_rate_Hz);
 
@@ -77,6 +80,7 @@ void AudioOutputI2SQuad_F32::begin()
     I2S1_RCSR |= I2S_RCSR_RE | I2S_RCSR_BCE;
     I2S1_TCSR = I2S_TCSR_TE | I2S_TCSR_BCE | I2S_TCSR_FRDE;
     I2S1_TCR3 = I2S_TCR3_TCE_2CH;
+#endif
 }
 
 // Interrupt service routine called twice per update by the DMA.
@@ -234,6 +238,16 @@ void AudioOutputI2SQuad_F32::scale_f32_to_i32(float32_t *p_f32, int len)
 //  Update is called once for every two calls of isr().
 void AudioOutputI2SQuad_F32::update(void)
 {
+#if !defined(__IMXRT1062__)
+    // Teensy 3.x: no DMA, so just release the inputs, or they would pile up.
+    for (int i = 0; i < 4; i++)
+    {
+        audio_block_f32_t *b = receiveReadOnly_f32(i);
+        if (b)
+            AudioStream_F32::release(b);
+    }
+    return;
+#endif
     block_left_1st = receiveWritable_f32(0); // Input 1 is first left channel.
     if (block_left_1st)
     {
@@ -278,6 +292,7 @@ void AudioOutputI2SQuad_F32::update(void)
 // Configure the I2S peripheral.  This is most, but not all, of the configuration.  The rest is done by begin().
 void AudioOutputI2SQuad_F32::config_i2s(int fs_Hz)
 {
+#if defined(__IMXRT1062__)
     CCM_CCGR5 |= CCM_CCGR5_SAI1(CCM_CCGR_ON);
 
     // if either transmitter or receiver is enabled, do nothing
@@ -330,6 +345,9 @@ void AudioOutputI2SQuad_F32::config_i2s(int fs_Hz)
     I2S1_RCR3 = I2S_RCR3_RCE;
     I2S1_RCR4 = I2S_RCR4_FRSZ((2 - 1)) | I2S_RCR4_SYWD((32 - 1)) | I2S_RCR4_MF | I2S_RCR4_FSE | I2S_RCR4_FSP | I2S_RCR4_FSD;
     I2S1_RCR5 = I2S_RCR5_WNW((32 - 1)) | I2S_RCR5_W0W((32 - 1)) | I2S_RCR5_FBT((32 - 1));
+#else
+    (void)fs_Hz;
+#endif
 }
 
 // From Chip: The I2SSlave functionality has NOT been extended to

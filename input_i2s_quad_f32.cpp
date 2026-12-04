@@ -51,6 +51,9 @@ float AudioInputI2SQuad_F32::sample_rate_Hz = AUDIO_SAMPLE_RATE;
 int AudioInputI2SQuad_F32::audio_block_samples = AUDIO_BLOCK_SAMPLES;
 
 void AudioInputI2SQuad_F32::begin(void) {
+#if defined(__IMXRT1062__)
+	// Teensy 4.x only (SAI1 registers).  On Teensy 3.x this class compiles
+	// but does nothing, so that the library builds for Teensy 3.x.
 	dma.begin(true); // Allocate the DMA channel first
 
 	AudioOutputI2S_F32::config_i2s();
@@ -80,6 +83,7 @@ void AudioInputI2SQuad_F32::begin(void) {
 	update_responsibility = update_setup();
 	dma.enable();
 	dma.attachInterrupt(isr);
+#endif
 }
 
 void AudioInputI2SQuad_F32::isr(void) {
