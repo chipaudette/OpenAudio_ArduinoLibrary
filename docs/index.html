@@ -4,7 +4,8 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta<!DOCTYPE html>
+<!-- vim: set ts=4: --> name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 
 <!--
@@ -154,6 +155,7 @@ span.mainfunction {color: #993300; font-weight: bolder}
 
 <div id="dialog" class="hide"><form id="dialog-form" class="form-horizontal"></form></div>
 <div id="node-config-dialog" class="hide"><form id="dialog-config-form" class="form-horizontal"></form><div class="form-tips" id="node-config-dialog-user-count"></div></div>
+
 
 <div id="node-dialog-confirm-deploy" class="hide">
     <form class="form-horizontal">
@@ -393,7 +395,7 @@ span.mainfunction {color: #993300; font-weight: bolder}
         {"type":"AudioMathScale_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"mathScale","inputs":"1","output":"0","category":"math-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
         {"type":"AudioMixer4_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"mixer4","inputs":"4","output":"0","category":"mixer-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
         {"type":"AudioMixer8_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"mixer8","inputs":"8","output":"0","category":"mixer-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
-	    {"type":"AudioSDPlayer_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"playSdWav","inputs":0,"outputs":2,"category":"play-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"2"}},
+        {"type":"AudioSDPlayer_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"playSdWav","inputs":0,"outputs":2,"category":"play-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"2"}},
         {"type":"AudioSwitch4_OA_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"switch4","inputs":"1","output":"0","category":"mixer-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"4"}},
         {"type":"AudioSwitch8_OA_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"switch8","inputs":"1","output":"0","category":"mixer-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"8"}},
         {"type":"FFT_Overlapped_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"blockwiseFFT","inputs":"NaN","output":"0","category":"analyze-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"NaN"}},
@@ -401,11 +403,11 @@ span.mainfunction {color: #993300; font-weight: bolder}
         {"type":"AudioInputI2S_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"audioInI2S","inputs":"0","output":"0","category":"input-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"2"}},
         {"type":"AudioOutputI2S_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"audioOutI2S","inputs":"2","output":"0","category":"output-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
         {"type":"AudioOutputI2SQuad_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"audioOutI2SQuad","inputs":"4","output":"0","category":"output-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
-	    {"type":"AudioInputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif3","inputs":0,"outputs":2,"category":"input-function","color":"#E6E0F8","icon":"arrow-in.png"}},
-		{"type":"AsyncAudioInputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif_async","inputs":0,"outputs":2,"category":"input-function","color":"#E6E0F8","icon":"arrow-in.png"}},
+        {"type":"AudioInputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif3","inputs":0,"outputs":2,"category":"input-function","color":"#E6E0F8","icon":"arrow-in.png"}},
+        {"type":"AsyncAudioInputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif_async","inputs":0,"outputs":2,"category":"input-function","color":"#E6E0F8","icon":"arrow-in.png"}},
         {"type":"AudioInputUSB_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"audioInUSB","inputs":"0","output":"0","category":"input-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"2"}},
         {"type":"AudioOutputUSB_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"audioOutUSB","inputs":"2","output":"0","category":"output-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
-	    {"type":"AudioOutputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif3Out","inputs":2,"outputs":0,"category":"output-function","color":"#E6E0F8","icon":"arrow-in.png"}},
+        {"type":"AudioOutputSPDIF3_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"spdif3Out","inputs":2,"outputs":0,"category":"output-function","color":"#E6E0F8","icon":"arrow-in.png"}},
         {"type":"AudioPlayQueue_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"playQueue","inputs":"0","output":"0","category":"play-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
         {"type":"AudioRecordQueue_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"recordQueue","inputs":"1","output":"0","category":"record-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
         {"type":"AudioSynthNoisePink_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"noisePink","inputs":"0","output":"0","category":"synth-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
@@ -428,6 +430,10 @@ span.mainfunction {color: #993300; font-weight: bolder}
 
         {"type":"RadioFT8Modulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"FT8Mod","inputs":"0","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
         {"type":"RadioFT8Demodulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"FT8Demod","inputs":"1","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
+        {"type":"RadioPUA43Modulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"PUA43mod","inputs":"0","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
+        {"type":"RadioPUA43Demodulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"PUA43demod","inputs":"1","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
+        {"type":"RadioQ65Modulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"Q65Mod","inputs":"0","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"1"}},
+        {"type":"RadioQ65Demodulator_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"Q65demod","inputs":"1","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"0"}},
 
         {"type":"RadioIQMixer_F32","data":{"defaults":{"name":{"value":"new"}},"shortName":"I-QMixer","inputs":"2","output":"0","category":"radio-function","color":"#E6E0F8","icon":"arrow-in.png","outputs":"2"}},
         {"type":"AudioControlSGTL5000","data":{"defaults":{"name":{"value":"new"}},"shortName":"sgtl5000","inputs":0,"outputs":0,"category":"control-function","color":"#E6E0F8","icon":"arrow-in.png"}},
@@ -436,7 +442,6 @@ span.mainfunction {color: #993300; font-weight: bolder}
         {"type":"AudioControlWM8731","data":{"defaults":{"name":{"value":"new"}},"shortName":"wm8731","inputs":0,"outputs":0,"category":"control-function","color":"#E6E0F8","icon":"arrow-in.png"}},
         {"type":"AudioControlWM8731master","data":{"defaults":{"name":{"value":"new"}},"shortName":"wm8731m","inputs":0,"outputs":0,"category":"control-function","color":"#E6E0F8","icon":"arrow-in.png"}},
         {"type":"AudioControlCS42448","data":{"defaults":{"name":{"value":"new"}},"shortName":"cs42448","inputs":0,"outputs":0,"category":"control-function","color":"#E6E0F8","icon":"arrow-in.png"}}
-
     ]}
 </script>
 
@@ -514,7 +519,6 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
 </div>
 </script>
 
-<div>
 <script type="text/x-red" data-help-name="AudioConvert_I16toF32">
 <!-- ============   AudioConvert_I16toF32    ========= -->
     <h3>Summary</h3>
@@ -564,9 +568,6 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
     </div>
 </script>
 
-
-
-<div>
 <script type="text/x-red" data-help-name="AudioConvert_F32toI16">
 <!-- ============   AudioConvert_F32toI16    ========= -->
     <h3>Summary</h3>
@@ -618,8 +619,6 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
     </div>
 </script>
 
-
-<div>
 <script type="text/x-red" data-help-name="AudioFilterEqualizer_F32">
 <!-- ============   AudioFilterEqualizer_F32    ========= -->
     <h3>Summary</h3>
@@ -690,14 +689,14 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
     </div>
 </script>
 
-<div>
+
 <script type="text/x-red" data-help-name="AudioFilterFIRGeneral_F32">
 <!-- ============   AudioFilterFIRGeneral_F32    ========= -->
     <h3>Summary</h3>
     <div class=tooltipinfo>
     <p>Uses flat-delay FIR filtering to generate Low Pass, High Pass,
-    Band Pass and Band Reject Filters. This class performs the FIR filtering.
-    It also can compute the frequency response of the FIR.</p>
+    Band Pas and Band Reject Filters, do the filtering and compute the
+    response.</p>
     </div>
     <h3>Boards Supported</h3>
     <ul>
@@ -733,7 +732,7 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
     </p>
 
     <p class=func><span class=keyword>getResponse</span>(<strong>uint16_t</strong> nFreq, <strong>float</strong> *rdb);</p>
-    <p class=desc>Calculates the response of the filter in dB at nFreq equally spaced
+    <p class=desc>Calculates the response of the equalizer in dB at nFreq equally spaced
     frequencies.  rdb is a pointer to an array of nFreq floats where the response can be put.</p>
 
     <h3>Examples</h3>
@@ -767,10 +766,12 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
     used because of the latency it creates.  Note that if constant delay is needed, the FIR
     implementation does this with minimum latency.</p>
 
-    <p>This class requires the INO to provide the working
+    <p>AudioFilterFIR_F32 in this OpenAudio_ArduinoLibrary handles 32-bit floating point
+    data and a maximum of 200 taps.  This class requires the INO to provide the working
     space and thereby puts no limit on the number of FIR taps (coefficients) being used.
     The processor does run out of time, and that limits Teensy 3.6 to about 6000 taps
-    and Teensy 4.x to many times that.</p>
+    and Teensy 4.x to about 6000.  As a starting spot for huge FIR filters, one might use
+    1/2 or 1/3 of those numbers.</p>
 
     <p>It is practical to switch filter coefficient arrays on-the-fly.
     See the LoadCoeffs() function.  This class is initialized to a 4 coefficient
@@ -911,109 +912,109 @@ See Compressor and Compressor2 for complete, ready to use classes.</p>
 <div>
 <script type="text/x-red" data-help-name="AudioSpectralDenoise_F32">
 <!-- ============   AudioSpectralDenoise_F32    ========= -->
-	<h3>Summary</h3>
-	<div class=tooltipinfo>
-	<p>Spectral Noise Reduction</p>
-	<p>Remove random noise, such as background noise or machine generated noise, and try
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Spectral Noise Reduction</p>
+    <p>Remove random noise, such as background noise or machine generated noise, and try
            to leave voice intact.</p>
-	<p>Spectral NR does not try to remove constant tones or clicks and pops.</p>
-	<p>Spectral NR is generally not useful for cleaning up 'pure tone' sources, such as morse code.</p>
-	<h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>In 0</td><td>Signal to be filtered</td></tr>
-		<tr class=odd><td align=center>Out 0</td><td>Filtered Signal Output</td></tr>
-	</table>
-	<h3>Functions</h3>
-	<p class=func><span class=keyword>setup</span>(<strong>AudioSettings_F32 &</strong>settings, <strong>int</strong> n_fft);</p>
-	<p class=desc>Setup the filter. Must be called if parameters not passed in to the
+    <p>Spectral NR does not try to remove constant tones or clicks and pops.</p>
+    <p>Spectral NR is generally not useful for cleaning up 'pure tone' sources, such as morse code.</p>
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>In 0</td><td>Signal to be filtered</td></tr>
+        <tr class=odd><td align=center>Out 0</td><td>Filtered Signal Output</td></tr>
+    </table>
+    <h3>Functions</h3>
+    <p class=func><span class=keyword>setup</span>(<strong>AudioSettings_F32 &</strong>settings, <strong>int</strong> n_fft);</p>
+    <p class=desc>Setup the filter. Must be called if parameters not passed in to the
                 constructor. Can be re-called if other parameters have been changed to have
                 the changes take effect.
                 The maximum FFT size is dictated by the underlying FFT_OA code.
-	</p>
-	<p class=func><span class=keyword>enable</span>(<strong>bool</strong> start);</p>
-	<p class=desc>Turn on or offthe filter. The filter is enabled by default upon
+    </p>
+    <p class=func><span class=keyword>enable</span>(<strong>bool</strong> start);</p>
+    <p class=desc>Turn on or offthe filter. The filter is enabled by default upon
                 creation.
-	</p>
-	<p class=func><span class=keyword>enabled</span>();</p>
-	<p class=desc>Return the enabled state of the filter.</p>
-	<p class=func><span class=keyword>getAsnr</span>();</p>
-	<p class=desc>Return the current ASNR value.</p>
-	<p class=func><span class=keyword>setAsnr</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the ASNR value. Active SNR.</p>
+    </p>
+    <p class=func><span class=keyword>enabled</span>();</p>
+    <p class=desc>Return the enabled state of the filter.</p>
+    <p class=func><span class=keyword>getAsnr</span>();</p>
+    <p class=desc>Return the current ASNR value.</p>
+    <p class=func><span class=keyword>setAsnr</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the ASNR value. Active SNR.</p>
         <p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
-	<p class=func><span class=keyword>getVADHighFreq</span>();</p>
-	<p class=desc>Get the VAD band high frequency cutoff value.</p>
-	<p class=func><span class=keyword>setVADHighFreq</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the VAD High Frequency cutoff value. Sets the high
+    <p class=func><span class=keyword>getVADHighFreq</span>();</p>
+    <p class=desc>Get the VAD band high frequency cutoff value.</p>
+    <p class=func><span class=keyword>setVADHighFreq</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the VAD High Frequency cutoff value. Sets the high
                       frequency value of the Voice Activity Detector (VAD) window.
-	</p>
+    </p>
         <p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
-	<p class=func><span class=keyword>getVADLowFreq</span>();</p>
-	<p class=desc>Get the VAD band low frequency value.</p>
-	<p class=func><span class=keyword>setVADLowFreq</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the VAD band low frequency value.</p>
+    <p class=func><span class=keyword>getVADLowFreq</span>();</p>
+    <p class=desc>Get the VAD band low frequency value.</p>
+    <p class=func><span class=keyword>setVADLowFreq</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the VAD band low frequency value.</p>
         <p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
-	<p class=func><span class=keyword>getNRAlpha</span>();</p>
-	<p class=desc>get the NRalpha value. NR alpha is the time smoothing constant. It's
+    <p class=func><span class=keyword>getNRAlpha</span>();</p>
+    <p class=desc>get the NRalpha value. NR alpha is the time smoothing constant. It's
                       range is clipped between 0.9 and 0.9999 in the code. Settings >0.95
                       generally recommended, or you can get strong reverb and 'watery' effects.
-	</p>
-	<p class=func><span class=keyword>setNRAlpha</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the NRalpha value.</p>
+    </p>
+    <p class=func><span class=keyword>setNRAlpha</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the NRalpha value.</p>
         <p class=desc>The change takes effect immediately.</p>
-	<p class=func><span class=keyword>getSNRPrioMin</span>();</p>
-	<p class=desc>Get the SNR prior value.</p>
-	<p class=func><span class=keyword>setSNRPrioMin</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the SNR prior value.</p>
+    <p class=func><span class=keyword>getSNRPrioMin</span>();</p>
+    <p class=desc>Get the SNR prior value.</p>
+    <p class=func><span class=keyword>setSNRPrioMin</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the SNR prior value.</p>
         <p class=desc>The change takes effect immediately.</p>
-	<p class=func><span class=keyword>getNRWidth</span>();</p>
-	<p class=desc>Get the NR width. Used for the measuring 'span' in the musical note
+    <p class=func><span class=keyword>getNRWidth</span>();</p>
+    <p class=desc>Get the NR width. Used for the measuring 'span' in the musical note
                       reduction code.
-	</p>
-	<p class=func><span class=keyword>setNRWidth</span>(<strong>int16_t</strong> value);</p>
-	<p class=desc>Set the NR width.</p>
+    </p>
+    <p class=func><span class=keyword>setNRWidth</span>(<strong>int16_t</strong> value);</p>
+    <p class=desc>Set the NR width.</p>
         <p class=desc>The change takes effect immediately.</p>
-	<p class=func><span class=keyword>getPowerThreshold</span>();</p>
-	<p class=desc>Get the power threshold. Used to limit the effects of the musical
+    <p class=func><span class=keyword>getPowerThreshold</span>();</p>
+    <p class=desc>Get the power threshold. Used to limit the effects of the musical
                       note reduction code.
-	</p>
-	<p class=func><span class=keyword>setPowerThreshold</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the power threshold.</p>
+    </p>
+    <p class=func><span class=keyword>setPowerThreshold</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the power threshold.</p>
         <p class=desc>The change takes effect immediately.</p>
-	<p class=func><span class=keyword>getTaxFactor</span>();</p>
-	<p class=desc>Get the noise output smoothing factor.</p>
-	<p class=func><span class=keyword>setTaxFactor</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the noise output smoothing factor. Typical values are around 0.8.</p>
+    <p class=func><span class=keyword>getTaxFactor</span>();</p>
+    <p class=desc>Get the noise output smoothing factor.</p>
+    <p class=func><span class=keyword>setTaxFactor</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the noise output smoothing factor. Typical values are around 0.8.</p>
         <p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
-	<p class=func><span class=keyword>getTapFactor</span>();</p>
-	<p class=desc>Get the speech probability smoothing factor.</p>
-	<p class=func><span class=keyword>setTapFactor</span>(<strong>float32_t</strong> value);</p>
-	<p class=desc>Set the speech probability smoothing factor. Typical values are around 0.9.</p>
-	<p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
-	<h3>Examples</h3>
+    <p class=func><span class=keyword>getTapFactor</span>();</p>
+    <p class=desc>Get the speech probability smoothing factor.</p>
+    <p class=func><span class=keyword>setTapFactor</span>(<strong>float32_t</strong> value);</p>
+    <p class=desc>Set the speech probability smoothing factor. Typical values are around 0.9.</p>
+    <p class=desc>Call <span class=keyword>setup()</span> for the change to take effect.</p>
+    <h3>Examples</h3>
         <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; SpectralDenoise.ino
-	</p>
-	<h3>Notes</h3>
-	<p> The defaults work OK, but it is worth experimenting with the adjustable
+    </p>
+    <h3>Notes</h3>
+    <p> The defaults work OK, but it is worth experimenting with the adjustable
                 parameters for your specific situation. Try adjusting NRAlpha, NRWidth and Asnr.
-	</p>
-	<p> The default FFT size is 256. You may wish to make this larger, which will allow
+    </p>
+    <p> The default FFT size is 256. You may wish to make this larger, which will allow
                 a finer granularity of 'buckets' to potentially improve the noise reduction, but,
                 will cost both processor time and memory overheads.
-	</p>
-	<p> The maximum FFT size is set by the underlying <strong>FFT_OA</strong> code, which at
+    </p>
+    <p> The maximum FFT size is set by the underlying <strong>FFT_OA</strong> code, which at
             time of writing limits the maximum to 2048.
         </p>
-	<p> The code is written to account for the <strong>sample_rate_Hz</strong> passed in with
+    <p> The code is written to account for the <strong>sample_rate_Hz</strong> passed in with
             the audio settings, <strong>but</strong>, this has not been tested. If you do test,
             either with a higher or lower sample rate, please report back and consider fixing
             this documentation.
-	</p>
-	<h3>References</h3>
-	<p>The best reference on how the Spectral code was designed and works can be found on the
-		<a href="https://github.com/df8oe/UHSDR/wiki/Noise-reduction"> UHSDR wiki </a>
-	</p>
+    </p>
+    <h3>References</h3>
+    <p>The best reference on how the Spectral code was designed and works can be found on the
+        <a href="https://github.com/df8oe/UHSDR/wiki/Noise-reduction"> UHSDR wiki </a>
+    </p>
 </script>
 </div>
 
@@ -2165,130 +2166,130 @@ look ahead delay, as well.</p>
 
 
 <script type="text/x-red" data-help-name="AudioInputSPDIF3_F32">
-	<h3>Summary</h3>
-	<div class=tooltipinfo>
-	<p>Receive S/PDIF digital audio, at the rate of the external digital audio source.</p>
-	<p><span style="color:red">This input is incompatible with most other inputs and outputs</span>
-		which run at a speed controlled by Teensy's internal sample rate.</p>
-	</div>
-	<h3>Boards Supported</h3>
-	<ul>
-	<li>Teensy 4.0
-	<li>Teensy 4.1
-	</ul>
-	<h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>Out 0</td><td>Left Channel</td></tr>
-		<tr class=odd><td align=center>Out 1</td><td>Right Channel</td></tr>
-	</table>
-	<h3>Functions</h3>
-	<p class=func><span class=keyword>pllLocked</span>();</p>
-	<p class=desc>Returns true if the S/PDIF phase locked loop is tracking
-		the sample rate of incoming digital audio data.
-	</p>
-	<p class=func><span class=keyword>sampleRate</span>();</p>
-	<p class=desc>Returns the sample rate of incoming data, if the PLL has locked,
-		or returns 0 if the audio sample rate is unknown.
-	</p>
-	<h3>Hardware</h3>
-	<p>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>T4.x<br>Pin</th><th>Signal</th><th>Direction</th></tr>
-		<tr class=odd><td align=center>15</td><td>S/PDIF Data</td><td>Output</td></tr>
-	</table>
-	</p>
-	<h3>Examples</h3>
-	<!--<p class=exam>File &gt; Examples &gt; Audio &gt; HardwareTesting &gt; PassThroughAsyncSpdif
-	</p>-->
-	<h3>Notes</h3>
-	<p>This input tries to force the entire audio library to run at the
-		sample rate of the incoming data.  It usually can not be combined
-		with most other inputs and outputs which run at specific speeds.</p>
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Receive S/PDIF digital audio, at the rate of the external digital audio source.</p>
+    <p><span style="color:red">This input is incompatible with most other inputs and outputs</span>
+        which run at a speed controlled by Teensy's internal sample rate.</p>
+    </div>
+    <h3>Boards Supported</h3>
+    <ul>
+    <li>Teensy 4.0
+    <li>Teensy 4.1
+    </ul>
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>Out 0</td><td>Left Channel</td></tr>
+        <tr class=odd><td align=center>Out 1</td><td>Right Channel</td></tr>
+    </table>
+    <h3>Functions</h3>
+    <p class=func><span class=keyword>pllLocked</span>();</p>
+    <p class=desc>Returns true if the S/PDIF phase locked loop is tracking
+        the sample rate of incoming digital audio data.
+    </p>
+    <p class=func><span class=keyword>sampleRate</span>();</p>
+    <p class=desc>Returns the sample rate of incoming data, if the PLL has locked,
+        or returns 0 if the audio sample rate is unknown.
+    </p>
+    <h3>Hardware</h3>
+    <p>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>T4.x<br>Pin</th><th>Signal</th><th>Direction</th></tr>
+        <tr class=odd><td align=center>15</td><td>S/PDIF Data</td><td>Output</td></tr>
+    </table>
+    </p>
+    <h3>Examples</h3>
+    <!--<p class=exam>File &gt; Examples &gt; Audio &gt; HardwareTesting &gt; PassThroughAsyncSpdif
+    </p>-->
+    <h3>Notes</h3>
+    <p>This input tries to force the entire audio library to run at the
+        sample rate of the incoming data.  It usually can not be combined
+        with most other inputs and outputs which run at specific speeds.</p>
 </script>
 <script type="text/x-red" data-template-name="AudioInputSPDIF3_F32">
-	<div class="form-row">
-		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-		<input type="text" id="node-input-name" placeholder="Name">
-	</div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
 </script>
 
 <script type="text/x-red" data-help-name="AsyncAudioInputSPDIF3_F32">
-	<h3>Summary</h3>
-	<div class=tooltipinfo>
-	<p>Receive S/PDIF digital audio and resample to Teensy's audio sample rate.</p>
-	<p>Asynchronous resampling contributed by <a href="https://github.com/alex6679">Alex Walch</a>.</p>
-	</div>
-	<h3>Boards Supported</h3>
-	<ul>
-	<li>Teensy 4.0
-	<li>Teensy 4.1
-	</ul>
-	<h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>Out 0</td><td>Left Channel</td></tr>
-		<tr class=odd><td align=center>Out 1</td><td>Right Channel</td></tr>
-	</table>
-	<h3>Functions</h3>
-	<p class=func><span class=keyword>getBufferedTime</span>();</p>
-	<p class=desc>Returns the buffered time in seconds. The buffered time is the duration of the incoming samples which are not resampled yet. The step width of the resampling algorithm is constantly slightly adjusted to keep the buffered time closely to the target latency. The difference between the target latency and the buffered time is typically smaller than 1 microsecond.
-	</p>
-	<!--<p class=func><span class=keyword>getInputFrequency</span>();</p>
-	<p class=desc>TODO: documentation needed here
-	</p>-->
-	<p class=func><span class=keyword>isLocked</span>();</p>
-	<p class=desc>Returns true if the S/PDIF phase locked loop is tracking
-		the sample rate of incoming digital audio data.
-	</p>
-	<p class=func><span class=keyword>getInputFrequency</span>();</p>
-	<p class=desc>Returns the sample rate of incoming data, if the PLL has locked, or returns 0 if the audio sample rate is unknown.
-	</p>
-	<p class=func><span class=keyword>getTargetLantency</span>();</p>
-	<p class=desc>Returns the target latency in seconds. The latency is the time from the moment a sample is received by the Teensy SPDIF hardware receiver until it is transmitted by the asrc intput. The audio samples arrive at the asrc input in chunks of 32 samples per channel. The target latency consists of these 32 samples + some buffer that is needed to compensate for timing variations.
-	</p>
-	<p class=func><span class=keyword>getAttenuation</span>();</p>
-	<p class=desc>Returns the actual achieved attenuation of the
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Receive S/PDIF digital audio and resample to Teensy's audio sample rate.</p>
+    <p>Asynchronous resampling contributed by <a href="https://github.com/alex6679">Alex Walch</a>.</p>
+    </div>
+    <h3>Boards Supported</h3>
+    <ul>
+    <li>Teensy 4.0
+    <li>Teensy 4.1
+    </ul>
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>Out 0</td><td>Left Channel</td></tr>
+        <tr class=odd><td align=center>Out 1</td><td>Right Channel</td></tr>
+    </table>
+    <h3>Functions</h3>
+    <p class=func><span class=keyword>getBufferedTime</span>();</p>
+    <p class=desc>Returns the buffered time in seconds. The buffered time is the duration of the incoming samples which are not resampled yet. The step width of the resampling algorithm is constantly slightly adjusted to keep the buffered time closely to the target latency. The difference between the target latency and the buffered time is typically smaller than 1 microsecond.
+    </p>
+    <!--<p class=func><span class=keyword>getInputFrequency</span>();</p>
+    <p class=desc>TODO: documentation needed here
+    </p>-->
+    <p class=func><span class=keyword>isLocked</span>();</p>
+    <p class=desc>Returns true if the S/PDIF phase locked loop is tracking
+        the sample rate of incoming digital audio data.
+    </p>
+    <p class=func><span class=keyword>getInputFrequency</span>();</p>
+    <p class=desc>Returns the sample rate of incoming data, if the PLL has locked, or returns 0 if the audio sample rate is unknown.
+    </p>
+    <p class=func><span class=keyword>getTargetLantency</span>();</p>
+    <p class=desc>Returns the target latency in seconds. The latency is the time from the moment a sample is received by the Teensy SPDIF hardware receiver until it is transmitted by the asrc intput. The audio samples arrive at the asrc input in chunks of 32 samples per channel. The target latency consists of these 32 samples + some buffer that is needed to compensate for timing variations.
+    </p>
+    <p class=func><span class=keyword>getAttenuation</span>();</p>
+    <p class=desc>Returns the actual achieved attenuation of the
     anti-aliasing filter. If the input sampling rate is smaller or equal
     to 44.1kHz, no low pass filtering is needed and zero is returned.</p>
-	<p class=func><span class=keyword>getHalfFilterLength</span>();</p>
-	<p class=desc>Returns the half length of the resampling filter. Its complete length is 2*(the returned value)+1.
-	</p>
-	<h3>Hardware</h3>
-	<p>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>T4.x<br>Pin</th><th>Signal</th><th>Direction</th></tr>
-		<tr class=odd><td align=center>15</td><td>S/PDIF Data</td><td>Output</td></tr>
-	</table>
-	</p>
-	<h3>Examples</h3>
-	<p class=exam>File &gt; Examples &gt; Audio &gt; HardwareTesting &gt; PassThroughAsyncSpdif
-	</p>
-	<h3>Notes</h3>
-	<p>AsyncAudioInputSPDIF3 is not able to clock the audio pipline (never has the 'update_responsibility'). At least 1 other input or output must be used to cause the entire Audio library to update.
-	</p>
+    <p class=func><span class=keyword>getHalfFilterLength</span>();</p>
+    <p class=desc>Returns the half length of the resampling filter. Its complete length is 2*(the returned value)+1.
+    </p>
+    <h3>Hardware</h3>
+    <p>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>T4.x<br>Pin</th><th>Signal</th><th>Direction</th></tr>
+        <tr class=odd><td align=center>15</td><td>S/PDIF Data</td><td>Output</td></tr>
+    </table>
+    </p>
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; Audio &gt; HardwareTesting &gt; PassThroughAsyncSpdif
+    </p>
+    <h3>Notes</h3>
+    <p>AsyncAudioInputSPDIF3 is not able to clock the audio pipline (never has the 'update_responsibility'). At least 1 other input or output must be used to cause the entire Audio library to update.
+    </p>
 
-	<p>AsyncAudioInputSPDIF3 can optionally take parameters to alter its resampling behavior.
-	</p>
-	<p><span class=keyword>AsyncAudioInputSPDIF3_F32</span>  spdif_async1(<i>dither</i>, <i>noiseshaping</i>, <i>attenuation</i>, <i>minHalfFilterLength</i>, <i>maxHalfFilterLength</i>);
-	</p>
-	<p class=desc><i>dither</i>: triangular shaped dither is added at the transition from 32bit float to 16bit integer if true (default: true)
-	</p>
-	<p class=desc><i>noiseshaping</i>: noise shaping is applied at the aforementioned transition if true (default: true)
-	</p>
-	<p class=desc><i>attenuation</i>: target attenuation of the anti-aliasing filter (default: 100dB). The attenuation is not reached if a filter longer than 161 is needed.
-	</p>
-	<p class=desc><i>minHalfFilterLength</i>: half of the guaranteed resampling filter (internally restricted to 80, default: 20). The filter might be longer if needed to achieve the requested attenuation.
-	</p>
-	<p class=desc><i>maxHalfFilterLength</i>: Restricts the maximum length of the resampling filter. The maximum half filter length is 80. This parameter can be used to further restrict the length in order to limit the processor usage.
-	</p>
-	<p>The windowed (Kaiser window) sinc-function is used as resample filter (i.e. to interpolate the incoming signal). The longer the filter, the better the quality of the resampled signal. However, a longer filter has a higher group delay and increases the processor usage. The sinc- filter also serves as anti-aliasing filter if the input sample rate is larger than 44.1kHz. The filter length is automatically increased at high input sample rates to reach the specified attenuation. However its half length is restricted to 80. 32bit floating point arithmetic is used at the resampling stage and the resampled signal is transformed to 16 bit integers afterwards. Here it is possible to apply triangular shaped dither and noise shaping to increase the perceived signal-to-noise-ratio.</p>
+    <p>AsyncAudioInputSPDIF3 can optionally take parameters to alter its resampling behavior.
+    </p>
+    <p><span class=keyword>AsyncAudioInputSPDIF3_F32</span>  spdif_async1(<i>dither</i>, <i>noiseshaping</i>, <i>attenuation</i>, <i>minHalfFilterLength</i>, <i>maxHalfFilterLength</i>);
+    </p>
+    <p class=desc><i>dither</i>: triangular shaped dither is added at the transition from 32bit float to 16bit integer if true (default: true)
+    </p>
+    <p class=desc><i>noiseshaping</i>: noise shaping is applied at the aforementioned transition if true (default: true)
+    </p>
+    <p class=desc><i>attenuation</i>: target attenuation of the anti-aliasing filter (default: 100dB). The attenuation is not reached if a filter longer than 161 is needed.
+    </p>
+    <p class=desc><i>minHalfFilterLength</i>: half of the guaranteed resampling filter (internally restricted to 80, default: 20). The filter might be longer if needed to achieve the requested attenuation.
+    </p>
+    <p class=desc><i>maxHalfFilterLength</i>: Restricts the maximum length of the resampling filter. The maximum half filter length is 80. This parameter can be used to further restrict the length in order to limit the processor usage.
+    </p>
+    <p>The windowed (Kaiser window) sinc-function is used as resample filter (i.e. to interpolate the incoming signal). The longer the filter, the better the quality of the resampled signal. However, a longer filter has a higher group delay and increases the processor usage. The sinc- filter also serves as anti-aliasing filter if the input sample rate is larger than 44.1kHz. The filter length is automatically increased at high input sample rates to reach the specified attenuation. However its half length is restricted to 80. 32bit floating point arithmetic is used at the resampling stage and the resampled signal is transformed to 16 bit integers afterwards. Here it is possible to apply triangular shaped dither and noise shaping to increase the perceived signal-to-noise-ratio.</p>
 </script>
 <script type="text/x-red" data-template-name="AsyncAudioInputSPDIF3_F32">
-	<div class="form-row">
-		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-		<input type="text" id="node-input-name" placeholder="Name">
-	</div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
 </script>
 
 <script type="text/x-red" data-help-name="AudioOutputI2S_F32">
@@ -2350,18 +2351,18 @@ look ahead delay, as well.</p>
     </div>
     <p>Many thanks to Greg Raven for figuring this out.</p>
     <h3>Teensy Boards Supported</h3>
-	<ul>
-	<li>Teensy 4.0
-	<li>Teensy 4.1
-	</ul>
+    <ul>
+    <li>Teensy 4.0
+    <li>Teensy 4.1
+    </ul>
 <h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>In 0</td><td>Channel #1</td></tr>
-		<tr class=odd><td align=center>In 1</td><td>Channel #2</td></tr>
-		<tr class=odd><td align=center>In 2</td><td>Channel #3</td></tr>
-		<tr class=odd><td align=center>In 3</td><td>Channel #4</td></tr>
-	</table>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>In 0</td><td>Channel #1</td></tr>
+        <tr class=odd><td align=center>In 1</td><td>Channel #2</td></tr>
+        <tr class=odd><td align=center>In 2</td><td>Channel #3</td></tr>
+        <tr class=odd><td align=center>In 3</td><td>Channel #4</td></tr>
+    </table>
     <h3>Constructor</h3>
     <p>Objects of this class can be created using the typical, minimal constructor using no arguments.
     Or, to control the sample rate and block size, the constructor can be passed an AudioSettings_F32
@@ -2405,52 +2406,52 @@ look ahead delay, as well.</p>
 </script>
 
 <script type="text/x-red" data-help-name="AudioOutputSPDIF3_F32">
-	<h3>Summary</h3>
-	<div class=tooltipinfo>
-	<p>Transmit 16 bit stereo audio as Digital S/PDIF by use of the
-	 native S/PDIF port.</p>
-	</div>
-	<h3>Boards Supported</h3>
-	<ul>
-	<li>Teensy 4.0
-	<li>Teensy 4.1
-	</ul>
-	<h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>In 0</td><td>Left Channel</td></tr>
-		<tr class=odd><td align=center>In 1</td><td>Right Channel</td></tr>
-	</table>
-	<h3>Functions</h3>
-	<p>This object has no functions to call from the Arduino sketch.  It
-		simply streams data from its 2 input ports S/PDIF encoded digital
-		audio on pin 14 (Teensy 4.x).</p>
-	<h3>Hardware</h3>
-	<p>The S/PDIF output signal can be used to drive an optical TOSLINK
-		cable, or a standard (usually orange) RCA jack.</p>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Teensy<br>4.x Pin</th><th>Signal</th><th>Direction</th></tr>
-		<tr class=odd><td align=center>14</td><td>S/PDIF</td><td>Output</td></tr>
-	</table>
-	<h3>Examples</h3>
-	<p>The AudioOutputSPDIF object can be used in place of the AudioOutputI2S object,
-	<p>used in nearly all the examples.  The WavFilePlayer shows how to substitute
-		output objects for different hardware types.
-	</p>
-	<p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer
-	</p>
-	<h3>Credits</h3>
-	<p><a href="https://github.com/FrankBoesing" target="_blank">Frank Boesing</a>
-		developed the AudioOutputSPDIF3 code.
-	<h3>Notes</h3>
-	<p>Native S/PDIF hardware is used, which is more efficient that use of I2S ports.</p>
-	</p>
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Transmit 16 bit stereo audio as Digital S/PDIF by use of the
+     native S/PDIF port.</p>
+    </div>
+    <h3>Boards Supported</h3>
+    <ul>
+    <li>Teensy 4.0
+    <li>Teensy 4.1
+    </ul>
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>In 0</td><td>Left Channel</td></tr>
+        <tr class=odd><td align=center>In 1</td><td>Right Channel</td></tr>
+    </table>
+    <h3>Functions</h3>
+    <p>This object has no functions to call from the Arduino sketch.  It
+        simply streams data from its 2 input ports S/PDIF encoded digital
+        audio on pin 14 (Teensy 4.x).</p>
+    <h3>Hardware</h3>
+    <p>The S/PDIF output signal can be used to drive an optical TOSLINK
+        cable, or a standard (usually orange) RCA jack.</p>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Teensy<br>4.x Pin</th><th>Signal</th><th>Direction</th></tr>
+        <tr class=odd><td align=center>14</td><td>S/PDIF</td><td>Output</td></tr>
+    </table>
+    <h3>Examples</h3>
+    <p>The AudioOutputSPDIF object can be used in place of the AudioOutputI2S object,
+    <p>used in nearly all the examples.  The WavFilePlayer shows how to substitute
+        output objects for different hardware types.
+    </p>
+    <p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer
+    </p>
+    <h3>Credits</h3>
+    <p><a href="https://github.com/FrankBoesing" target="_blank">Frank Boesing</a>
+        developed the AudioOutputSPDIF3 code.
+    <h3>Notes</h3>
+    <p>Native S/PDIF hardware is used, which is more efficient that use of I2S ports.</p>
+    </p>
 </script>
 <script type="text/x-red" data-template-name="AudioOutputSPDIF3_F32">
-	<div class="form-row">
-		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-		<input type="text" id="node-input-name" placeholder="Name">
-	</div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
 </script>
 
 
@@ -2637,49 +2638,49 @@ look ahead delay, as well.</p>
 
 
 <script type="text/x-red" data-help-name="AudioSDPlayer_F32">
-	<h3>Summary</h3>
-	<div class=tooltipinfo>
-	<p>Plays a WAV file, stored on an SD card.</p>
-	</div>
-	<h3>Audio Connections</h3>
-	<table class=doc align=center cellpadding=3>
-		<tr class=top><th>Port</th><th>Purpose</th></tr>
-		<tr class=odd><td align=center>Out 0</td><td>Left Channel Output</td></tr>
-		<tr class=odd><td align=center>Out 1</td><td>Right Channel Output</td></tr>
-	</table>
-	<h3>Functions</h3>
-	<p class=func><span class=keyword>play</span>(filename);</p>
-	<p class=desc>Begin playing a WAV file.  If a file is already playing,
-		it is stopped and this file starts playing from the beginning.
-	    No return value.</p>
-	<p class=func><span class=keyword>stop</span>();</p>
-	<p class=desc>Stop playing.  If not playing, this function has no effect.
-	    No return value.</p>
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Plays a WAV file, stored on an SD card.</p>
+    </div>
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>Out 0</td><td>Left Channel Output</td></tr>
+        <tr class=odd><td align=center>Out 1</td><td>Right Channel Output</td></tr>
+    </table>
+    <h3>Functions</h3>
+    <p class=func><span class=keyword>play</span>(filename);</p>
+    <p class=desc>Begin playing a WAV file.  If a file is already playing,
+        it is stopped and this file starts playing from the beginning.
+        No return value.</p>
+    <p class=func><span class=keyword>stop</span>();</p>
+    <p class=desc>Stop playing.  If not playing, this function has no effect.
+        No return value.</p>
 
-	<p class=func><span class=keyword>togglePlayPause</span>();</p>
-	<p class=desc>Used to Pause the playing of a file, or to un-Pause
-	   depending on which applies. No return value. </p>
+    <p class=func><span class=keyword>togglePlayPause</span>();</p>
+    <p class=desc>Used to Pause the playing of a file, or to un-Pause
+       depending on which applies. No return value. </p>
 
-	<p class=func><span class=keyword>isPlaying</span>();</p>
-	<p class=desc>Return true (non-zero) if playing, or false (zero)
-		when not playing.  See the note below about delayed start.</p>
+    <p class=func><span class=keyword>isPlaying</span>();</p>
+    <p class=desc>Return true (non-zero) if playing, or false (zero)
+        when not playing.  See the note below about delayed start.</p>
 
-	<p class=func><span class=keyword>isPaused</span>();</p>
-	<p class=desc>Return true (non-zero) if paused (see
-	   togglePlayPause above).
+    <p class=func><span class=keyword>isPaused</span>();</p>
+    <p class=desc>Return true (non-zero) if paused (see
+       togglePlayPause above).
 
-	<p class=func><span class=keyword>isStopped</span>();</p>
-	<p class=desc>Return true (non-zero) if not playing and
-	   not paused.</p>
+    <p class=func><span class=keyword>isStopped</span>();</p>
+    <p class=desc>Return true (non-zero) if not playing and
+       not paused.</p>
 
 
-	<p class=func><span class=keyword>setSubMult</span>(subMult* pStruct)
-	</span>();</p>
-	<p class=desc>Used if the WAV file is to be run at a lower sample rate
-	    than the audio sample rate.  The two rates must be related by an integer.
-	    The calling parameter is a pointer to a structure of type subMult.
-	    That is defined as:
-	<pre>
+    <p class=func><span class=keyword>setSubMult</span>(subMult* pStruct)
+    </span>();</p>
+    <p class=desc>Used if the WAV file is to be run at a lower sample rate
+        than the audio sample rate.  The two rates must be related by an integer.
+        The calling parameter is a pointer to a structure of type subMult.
+        That is defined as:
+    <pre>
     struct subMult {
         uint16_t   rateRatio;   // Should be 1 for no rate change, else an integer
         uint16_t   numCoeffs;   // FIR filter
@@ -2697,58 +2698,58 @@ look ahead delay, as well.</p>
         but need separate firBuffer.  For monaural files, the firBufferR pointer can be
         a NULL.</p>
 
-	<p class=func><span class=keyword>getCurrentWavData</span>();</p>
-		This returns a pointer to a structure containing data about the
-		WAV file currently selected for play.  The structure is:
-		<pre>
-	struct wavData {
+    <p class=func><span class=keyword>getCurrentWavData</span>();</p>
+        This returns a pointer to a structure containing data about the
+        WAV file currently selected for play.  The structure is:
+        <pre>
+    struct wavData {
         uint16_t audio_format;  // Should be 1 for PCM
         uint16_t num_channels;  // 1 for mono, 2 for stereo
         uint32_t sample_rate;   // 44100, 48000, etc
         uint16_t bits;          // Number of bits per sample, should be 16
         };</pre>
-	</p>
-	<p class=func><span class=keyword>positionMillis</span>();</p>
-	<p class=desc>While playing, return the current time offset, in
-		milliseconds.  When not playing, the return from this function
-		is undefined.
-	</p>
-	<p class=func><span class=keyword>lengthMillis</span>();</p>
-	<p class=desc>Return the total length of the current sound clip,
-		in milliseconds.  When not playing, the return from this function
-		is undefined.
-	</p>
-	<h3>Examples</h3>
-	<p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer
-	<p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer2
-	</p>
-	<h3>Notes</h3>
-	<p>Only 16 bit PCM WAV files are supported.  When mono
-		files are played, both output ports transmit a copy of the
-		single sound.  Of course, stereo WAV files play with the left
-		channel on port 0 and the right channel on port 1.
-	</p>
-	<p>A brief delay after calling play() will usually occur before
-		isPlaying() returns true and positionMillis() returns valid
-		time offset.  WAV files have a header at the beginning of the
-		file, which the audio library must read and parse before
-		playing can begin.
-	</p>
-	<p>While playing, the audio library accesses the SD card automatically.
-		If card access is needed for other purposes, you must
-		<a href="http://www.pjrc.com/teensy/td_libs_AudioProcessorUsage.html"
-		    target="_blank">use AudioNoInterrupts()</a>
-		to prevent AudioSDPlayer from accessing the SD card while you use it.
-		Disabling the audio library interrupt for too long may cause audible
-		dropouts or glitches.
-	</p>
+    </p>
+    <p class=func><span class=keyword>positionMillis</span>();</p>
+    <p class=desc>While playing, return the current time offset, in
+        milliseconds.  When not playing, the return from this function
+        is undefined.
+    </p>
+    <p class=func><span class=keyword>lengthMillis</span>();</p>
+    <p class=desc>Return the total length of the current sound clip,
+        in milliseconds.  When not playing, the return from this function
+        is undefined.
+    </p>
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer
+    <p class=exam>File &gt; Examples &gt; Audio &gt; WavFilePlayer2
+    </p>
+    <h3>Notes</h3>
+    <p>Only 16 bit PCM WAV files are supported.  When mono
+        files are played, both output ports transmit a copy of the
+        single sound.  Of course, stereo WAV files play with the left
+        channel on port 0 and the right channel on port 1.
+    </p>
+    <p>A brief delay after calling play() will usually occur before
+        isPlaying() returns true and positionMillis() returns valid
+        time offset.  WAV files have a header at the beginning of the
+        file, which the audio library must read and parse before
+        playing can begin.
+    </p>
+    <p>While playing, the audio library accesses the SD card automatically.
+        If card access is needed for other purposes, you must
+        <a href="http://www.pjrc.com/teensy/td_libs_AudioProcessorUsage.html"
+            target="_blank">use AudioNoInterrupts()</a>
+        to prevent AudioSDPlayer from accessing the SD card while you use it.
+        Disabling the audio library interrupt for too long may cause audible
+        dropouts or glitches.
+    </p>
 
 </script>
 <script type="text/x-red" data-template-name="AudioSDPlayer_F32">
-	<div class="form-row">
-		<label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
-		<input type="text" id="node-input-name" placeholder="Name">
-	</div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
 </script>
 
 <div>
@@ -2768,70 +2769,70 @@ look ahead delay, as well.</p>
     <h3>Functions</h3>
 
     <p class=func><span class=keyword>setMaxBuffers</span>(<strong>uint8_t</strong> maxBuf);</p>
-	<p class=desc>Set the maximum buffer block count for the queue to limit its size - by default 32 blocks are used on Teensy 3.x
-	  and 80 on Teensy 4.x - this allows the value to be reduced so that the queue cannot get too far ahead, nor use up lots of
-	  audio blocks you might want for other purposes.  The minimum number of buffer blocks is 2.
-	</p>
-	<p class=func><span class=keyword>play</span>(<strong>float32_t</strong> data);</p>
-	<p class=desc>add a single sample to the queue - no need to use getBuffer() or playBuffer() as this
-	  method does the necessary handling.
-	  		</p>
-	  <p class=desc>If the behaviour is set to ORIGINAL then this method may block waiting for a spare buffer if the queue is full.
-	  		</p>
-	  <p class=desc>If the behaviour is set to NON_STALLING then this method may return a non-zero value:
-	  in this case the call must be re-tried, passing in the original sample value.
-	</p>
-	<p class=func><span class=keyword>play</span>(<strong>float32_t[]</strong> pdata,
-	     <strong> uint32_t</strong> length);</p>
-	<p class=desc>add multiple samples to the queue - no need to use getBuffer() or playBuffer() as this
-	  method does the necessary handling.
-	  The length should be the number of samples in the array, which need not be a multiple of AUDIO_BLOCK_SAMPLES.
-	  <p class=desc>If the behaviour is set to ORIGINAL then this method may block waiting for a spare buffer if the queue is full.
-		</p>
-	  <p class=desc>If the behaviour is set to NON_STALLING then this method will return the number of samples unused (due to unavailable
-	  audio blocks or queue space): if non-zero then the call must be re-tried, with an updated array pointer and length.
-		</p>
-	</p>
-	<p class=func><span class=keyword>getBuffer</span>();</p>
-	<p class=desc>Returns a pointer to an array of AUDIO_BLOCK_SAMPLES (usually 128) int16.  This buffer
-	  is within the audio library memory pool, providing the most efficient
-	  way to input data to the audio system.  The buffer is likely to be
-	  populated by previously used data, so the entire AUDIO_BLOCK_SAMPLES samples should be
-	  written before calling playBuffer().  Only a single buffer is allocated at any one time:
-	  repeated calls to getBuffer() without calling playBuffer() will yield the same address.
-	<p class=desc>
-	  If the behaviour is set to ORIGINAL then this function will wait (possibly forever) for memory to become available.
-	  If set to NON_STALLING then function may return NULL if no memory is available.
-		</p>
-	</p>
-	<p>You may find it easier to use the play() methods unless performance is crucial.
-	</p>
-	<p class=func><span class=keyword>playBuffer</span>();</p>
-	<p class=desc>Transmit the buffer previously obtained from getBuffer().  If you use the play() methods you should not use this.
-	</p>
-	<p class=desc>
-	  If the behaviour is set to ORIGINAL then this function will wait (up to 128 sample periods)
-	  for a queue space to become available.
-	  If set to NON_STALLING then function may return a non-zero value if no queue space is free:
-	  in this case the call must be re-tried later, before any further call to getBuffer() is made.
-		</p>
-	<p class=func><span class=keyword>setBehaviour</span>(<strong>value</strong>);</p>
-	<p class=desc>Value should be AudioPlayQueue::ORIGINAL to preserve the original behaviour of getBuffer() and playBuffer(),
-		which can both stall until audio blocks or queue entries become available, with consequences for system performance.
-		Setting the value to AudioPlayQueue::NON_STALLING results in all the above functions returning promptly, but possibly
-		with a status indicating failure or a need to re-try. See the PlayQueueDemo example.
-	</p>
-	<p class=func><span class=keyword>playAudioBlock</span>
-	(<strong>audio_block_f32_t *</strong>audio_block);</p>
-	<p class=desc>This assumes that you already have an audio_block that was NOT allocated by
+    <p class=desc>Set the maximum buffer block count for the queue to limit its size - by default 32 blocks are used on Teensy 3.x
+      and 80 on Teensy 4.x - this allows the value to be reduced so that the queue cannot get too far ahead, nor use up lots of
+      audio blocks you might want for other purposes.  The minimum number of buffer blocks is 2.
+    </p>
+    <p class=func><span class=keyword>play</span>(<strong>float32_t</strong> data);</p>
+    <p class=desc>add a single sample to the queue - no need to use getBuffer() or playBuffer() as this
+      method does the necessary handling.
+            </p>
+      <p class=desc>If the behaviour is set to ORIGINAL then this method may block waiting for a spare buffer if the queue is full.
+            </p>
+      <p class=desc>If the behaviour is set to NON_STALLING then this method may return a non-zero value:
+      in this case the call must be re-tried, passing in the original sample value.
+    </p>
+    <p class=func><span class=keyword>play</span>(<strong>float32_t[]</strong> pdata,
+         <strong> uint32_t</strong> length);</p>
+    <p class=desc>add multiple samples to the queue - no need to use getBuffer() or playBuffer() as this
+      method does the necessary handling.
+      The length should be the number of samples in the array, which need not be a multiple of AUDIO_BLOCK_SAMPLES.
+      <p class=desc>If the behaviour is set to ORIGINAL then this method may block waiting for a spare buffer if the queue is full.
+        </p>
+      <p class=desc>If the behaviour is set to NON_STALLING then this method will return the number of samples unused (due to unavailable
+      audio blocks or queue space): if non-zero then the call must be re-tried, with an updated array pointer and length.
+        </p>
+    </p>
+    <p class=func><span class=keyword>getBuffer</span>();</p>
+    <p class=desc>Returns a pointer to an array of AUDIO_BLOCK_SAMPLES (usually 128) int16.  This buffer
+      is within the audio library memory pool, providing the most efficient
+      way to input data to the audio system.  The buffer is likely to be
+      populated by previously used data, so the entire AUDIO_BLOCK_SAMPLES samples should be
+      written before calling playBuffer().  Only a single buffer is allocated at any one time:
+      repeated calls to getBuffer() without calling playBuffer() will yield the same address.
+    <p class=desc>
+      If the behaviour is set to ORIGINAL then this function will wait (possibly forever) for memory to become available.
+      If set to NON_STALLING then function may return NULL if no memory is available.
+        </p>
+    </p>
+    <p>You may find it easier to use the play() methods unless performance is crucial.
+    </p>
+    <p class=func><span class=keyword>playBuffer</span>();</p>
+    <p class=desc>Transmit the buffer previously obtained from getBuffer().  If you use the play() methods you should not use this.
+    </p>
+    <p class=desc>
+      If the behaviour is set to ORIGINAL then this function will wait (up to 128 sample periods)
+      for a queue space to become available.
+      If set to NON_STALLING then function may return a non-zero value if no queue space is free:
+      in this case the call must be re-tried later, before any further call to getBuffer() is made.
+        </p>
+    <p class=func><span class=keyword>setBehaviour</span>(<strong>value</strong>);</p>
+    <p class=desc>Value should be AudioPlayQueue::ORIGINAL to preserve the original behaviour of getBuffer() and playBuffer(),
+        which can both stall until audio blocks or queue entries become available, with consequences for system performance.
+        Setting the value to AudioPlayQueue::NON_STALLING results in all the above functions returning promptly, but possibly
+        with a status indicating failure or a need to re-try. See the PlayQueueDemo example.
+    </p>
+    <p class=func><span class=keyword>playAudioBlock</span>
+    (<strong>audio_block_f32_t *</strong>audio_block);</p>
+    <p class=desc>This assumes that you already have an audio_block that was NOT allocated by
     playBuffer.  You hand it your buffer.  This object takes ownership
     of it and puts it into the queue.  This function is not in I16 library.
     </p>
 
-	<h3>Examples</h3>
-	<p>Examples are available at https://github.com/chipaudette/OpenAudio_ArduinoLibrary/tree/master/examples</p>
-	<p class=exam>Examples &gt; PlayQueueDemo
-	</p>
+    <h3>Examples</h3>
+    <p>Examples are available at https://github.com/chipaudette/OpenAudio_ArduinoLibrary/tree/master/examples</p>
+    <p class=exam>Examples &gt; PlayQueueDemo
+    </p>
 
     <h3>Notes</h3>
     <p>February 2023 this whole class was updated to include the Teensy I16 library additions
@@ -4040,7 +4041,7 @@ look ahead delay, as well.</p>
 </script>
 
 <script type="text/x-red" data-help-name="radioCWModulator_F32">
-	<!-- ============   radioCWModulator_F32    ========= -->
+    <!-- ============   radioCWModulator_F32    ========= -->
     <h3>Summary</h3>
     <div class=tooltipinfo>
     <p>Generates and transmits Morse code at a programmable rate.
@@ -4066,11 +4067,11 @@ look ahead delay, as well.</p>
                 (<strong>char*</strong> pStr);</p>
     <p class=desc>This places a string, pointed to by pStr, into the buffer. If successful,
     meaning that the buffer is not full, a <strong>true</strong> is returned.</p>
-        
+
     <p class=func><span class=keyword><strong>uint16_t</strong> getBufferSpace</span>();</p>
     <p class=desc>Returns the number of empty bytes in the 512 character buffer.</p>
-    
-    <p class=func><span class=keyword>enableTransmit</span>(<strong> bool</strong>en);</p>
+
+    <p class=func><span class=keyword>enableTransmit</span>(<strong>bool</strong> en);</p>
     <p class=desc>If en is <strong>true</strong> and the buffer has characters available, CW is sent.
     If en is <strong>false</strong> CW is not sent and characters are left in the buffer.
     This, of course, does not control PTT.  No return value.</p>
@@ -4080,18 +4081,21 @@ look ahead delay, as well.</p>
     the getTransmitEnable() will remain true until the current character is completed.
     Additionally, getTransmitEnable() will go false when all characters in the buffer have
     been fully sent.  This can be useful for control of Transmit/Receive.</p>
-    
-    <p class=func><span class=keyword>enableManualCW</span>(<strong>bool</strong> enCW);</p>
+
+    <p class=func><span class=keyword>enableManualCW</span>(<strong>bool</strong>enCW);</p>
     <p class=desc> Enables/disables (enCW = true/false) manual keying. Buffer sent keying
     is disabled.  The Gaussian keying shaping is continued.  Buffers are left untouched
     when manual CW is enabled.  No return value. </p>
 
     <p class=func><span class=keyword><strong>bool</strong> getmanualCW</span>();</p>
-    <p class=desc>Returns the manual CW status.</p>    
+    <p class=desc>Returns the manual CW status./p>
 
     <p class=func><span class=keyword>manualCWKey</span>(<strong>bool</strong>keyDown);</p>
     <p class=desc>When keyDown is true, the CW tone output is sent until
-    keyDown is false.  No return value.</p>  
+    keyDown is false.  No return value. </p>
+
+    <p class=func><span class=keyword><strong>getBufferSpace</strong></span>();</p>
+    <p class=desc>Returns the number of places (of 512) left in the character buffer.</p>
 
     <p class=func><span class=keyword>amplitude</span>(<strong>float32_t</strong> a);</p>
     <p class=desc>Sets a,  the zero-to-peak amplitude of the transmit signal.  The default is 1.0.
@@ -4099,7 +4103,8 @@ look ahead delay, as well.</p>
 
     <p class=func><span class=keyword>setFrequency</span>(<strong>float32_t</strong> f);</p>
     <p class=desc>Sets the frequency of the CW waveform.  The default is 600 Hz.  Any value up to
-    half of the sample rate can be used.  No return value.</p>
+    half of the sample rate can be used.
+    No return value.</p>
 
     <p class=func><span class=keyword>setCWSpeedWPM</span>(<strong>uint16_t</strong> speed);</p>
     <p class=desc>Sets the speed ofCW sending.  The default is 13 WPM. The speed is the highest of
@@ -4164,18 +4169,8 @@ look ahead delay, as well.</p>
     </div>
 </script>
 
-
-
-
-
-
-
-
-
-
-
 <script type="text/x-red" data-help-name="RadioFT8Modulator_F32">
-	<!-- ============   RadioFT8Modulator_F32    ========= -->
+    <!-- ============   RadioFT8Modulator_F32    ========= -->
     <h3>Summary</h3>
     <div class=tooltipinfo>
     <p>Generates and transmits the eight-tone frequency shift keyed waveform
@@ -4276,9 +4271,219 @@ look ahead delay, as well.</p>
     </div>
 </script>
 
+<script type="text/x-red" data-help-name="RadioPUA43Modulator_F32">
+    <!-- ============   RadioPUA43Modulator_F32    ========= -->
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Transmits PUA43, the very slow weak signal mode of the DSP-10.
+    A message of 14 or 28 characters is sent one character every 2 seconds,
+    each as one of 43 tones, from the top of the UT minute to 56 seconds.
+    The receiver integrates over as many minutes as needed, so there is no
+    threshold.  Two stations agree on time and frequency beforehand.
+     </p>
+    </div>
+
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>Out 0</td><td>PUA43 transmit audio or I-F</td></tr>
+    </table>
+
+    <h3>Functions</h3>
+
+    <p class=func><span class=keyword>startMinute</span>
+    (<strong>uint16_t</strong> minuteOfDay);</p>
+    <p class=desc>Call at the top of each UT minute that is to be sent.
+    minuteOfDay is 60*hour + minute, UT, 0 to 1439.  It selects the
+    frequency "stir" for that minute, so it must be the true UT minute.
+    Sends the 28 two-second slots, 56 seconds, and stops.
+    Returns <strong>bool</strong> false if out of range.  A minute already
+    in progress is replaced.</p>
+
+    <p class=func><span class=keyword>busy</span>();</p>
+    <p class=desc>Returns <strong>bool</strong> true while the 56 seconds
+    are being sent.</p>
+
+    <p class=func><span class=keyword>cancelTransmit</span>();</p>
+    <p class=desc>Stops at once, with no ramp down.</p>
+
+    <p class=func><span class=keyword>setMessage</span>
+    (<strong>const char*</strong> msg);</p>
+    <p class=desc>The message.  Padded with spaces or cut to the length.
+    Characters are 0-9, A-Z (lower case is changed to upper case) and
+    . , space / # ? $.  Others become ?.  A * sends the 375 Hz tuning tone
+    in that slot, as the DSP-10 does.  Used from the next startMinute().
+    getMessage() returns the message as it will be sent.</p>
+
+    <p class=func><span class=keyword>setSpacing</span>
+    (<strong>char</strong> s);</p>
+    <p class=desc>Tone spacing 'A' 9.375 Hz, 'B' 18.75 Hz or 'C' 37.5 Hz.
+    Default A.  Returns <strong>bool</strong> false if not valid.  Used from
+    the next startMinute().</p>
+
+    <p class=func><span class=keyword>setLength</span>
+    (<strong>uint8_t</strong> n);</p>
+    <p class=desc>Message length, 14 or 28.  Default 14.  A 14 character
+    message is sent twice each minute.  Returns <strong>bool</strong> false
+    if not valid.</p>
+
+    <p class=func><span class=keyword>getModeName</span>
+    (<strong>char*</strong> s);</p>
+    <p class=desc>Puts the mode name, such as "PUA43-A14", into s, which needs
+    10 characters.</p>
+
+    <p class=func><span class=keyword>amplitude</span>
+    (<strong>float32_t</strong> a);</p>
+    <p class=desc>Peak (zero-to-peak) amplitude.  Default 1.0.</p>
+
+    <p class=func><span class=keyword>setRampTime_ms</span>
+    (<strong>float32_t</strong> ms);</p>
+    <p class=desc>Raised cosine rise and fall of each tone, 1 to 10 ms.
+    Default 10 ms.  Each tone is on for 1.96 s of its 2 s slot.</p>
+
+    <p class=func><span class=keyword>setBaseFrequency</span>
+    (<strong>float32_t</strong> f0);
+    <span class=keyword>setTuningFrequency</span>
+    (<strong>float32_t</strong> f);</p>
+    <p class=desc>Tone 0 frequency, default 450 Hz, and the * tone, default
+    375 Hz.  Change only by agreement with the other station.</p>
+
+    <p class=func><span class=keyword>getSlotNumber</span>(),
+    <span class=keyword>getStir</span>(),
+    <span class=keyword>getFrequency</span>(),
+    <span class=keyword>printInfo</span>()</p>
+    <p class=desc>The slot being sent (0 to 27, or -1), the stir of the
+    minute, the frequency now, and a printout of the settings to Serial.</p>
+
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; PUA43Transmit</p>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; PUA43Loopback</p>
+
+    <h3>Notes</h3>
+    <p>PUA43 is defined by "Technical Specification - PUA43 Mode", W7PUA,
+    at janbob.com/electron/dsp10/PUA43_1.TXT, and by the DSP-10 UHFA program.
+    Where they differ, this class follows the UHFA program, so that a DSP-10
+    can receive it.  Tone number k = mod43(S - R) for symbol S and stir R.</p>
+
+    <p>This class does not keep time.  The INO calls startMinute() at the
+    top of the minute, to about 30 ms of UT.  Within the minute, the
+    2 second slots are timed by counting samples.  This class does not
+    control PTT.</p>
+
+    <p>56 to 60 seconds is for the 375 Hz tuning tone, or every 5 minutes a
+    Morse ID at 375 Hz.  Use a radioCWModulator_F32 for these, as the
+    PUA43Transmit example does.</p>
+</script>
+<script type="text/x-red" data-template-name="RadioPUA43Modulator_F32">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/x-red" data-help-name="RadioPUA43Demodulator_F32">
+    <!-- ============   RadioPUA43Demodulator_F32    ========= -->
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Receives PUA43, the DSP-10 weak signal mode.  Each minute is added
+    into a running estimate of the message, so a weak signal copies after
+    enough minutes.  Gives the most likely and second most likely
+    character for each of the 14 or 28 positions with their confidence, the
+    number of messages integrated, and a tuning trace with the frequency
+    error.
+     </p>
+    </div>
+
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>In 0</td><td>PUA43 receive audio</td></tr>
+    </table>
+
+    <h3>Functions</h3>
+
+    <p class=func><span class=keyword>startMinute</span>
+    (<strong>uint16_t</strong> minuteOfDay);</p>
+    <p class=desc>Call at the top of each UT minute to be received, plus the
+    path delay for EME.  minuteOfDay is 60*hour + minute, UT, of the
+    transmission.  Measures the 28 slots and the tuning period, to 59.65
+    seconds, and stops.  Returns <strong>bool</strong> false if out of
+    range.</p>
+
+    <p class=func><span class=keyword>available</span>();</p>
+    <p class=desc>Returns <strong>bool</strong> true once after each 2 second
+    slot has been added in, and after the tuning period.</p>
+
+    <p class=func><span class=keyword>getResults</span>
+    (<strong>pua43Result*</strong> r);</p>
+    <p class=desc>Copies the current estimate into r.  The structure has
+    best[] and second[] (strings), level[] (0, 1 or 2 confidence of each best
+    character), z[] (its standard deviations above the other characters),
+    snr2500[] (dB in 2500 Hz, approximate), count[], nMessages,
+    integrationGain_dB, nMinutes, stir, slot (the last slot measured, 28 for
+    the tuning period), and for tuning: tune_dB[81], tuneStep_Hz,
+    tunePeak_dB and freqError_Hz.</p>
+
+    <p class=func><span class=keyword>clearIntegration</span>();
+    <span class=keyword>clearTuning</span>();</p>
+    <p class=desc>Start the message estimate, or the tuning trace, over.</p>
+
+    <p class=func><span class=keyword>setSpacing</span>
+    (<strong>char</strong> s);
+    <span class=keyword>setLength</span>
+    (<strong>uint8_t</strong> n);</p>
+    <p class=desc>'A', 'B' or 'C', and 14 or 28, the same as the transmitter.
+    Defaults A and 14.  Each change clears the estimate.</p>
+
+    <p class=func><span class=keyword>setConfidenceLevels</span>
+    (<strong>float32_t</strong> z1, <strong>float32_t</strong> z2);</p>
+    <p class=desc>z values where level 1 and level 2 start.  Defaults 4.0
+    and 6.0.</p>
+
+    <p class=func><span class=keyword>setNoiseAverage</span>
+    (<strong>uint16_t</strong> n);</p>
+    <p class=desc>Slots in the noise average.  Default 300 (10 minutes).</p>
+
+    <p class=func><span class=keyword>getPeak</span>();</p>
+    <p class=desc>Returns <strong>float32_t</strong> peak level since the last
+    call.  With receiver noise only, about 0.05 to 0.3 is good.</p>
+
+    <p class=func><span class=keyword>stopReceive</span>(),
+    <span class=keyword>busy</span>(),
+    <span class=keyword>getSlotNumber</span>(),
+    <span class=keyword>printInfo</span>()</p>
+    <p class=desc>Stop now (the estimate is kept), whether a minute is being
+    measured, the slot being measured, and a printout to Serial.</p>
+
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; PUA43Receive</p>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; PUA43Loopback</p>
+
+    <h3>Notes</h3>
+    <p>This follows the "Message Estimation" of the DSP-10.  In each slot,
+    the power at the 43 tones is divided by the noise measured halfway
+    between them, the stir is removed, and the result is added to the
+    estimate for that character position.  The bins are a quarter of the
+    tone spacing wide, as in the DSP-10, so the frequency must be right
+    to about 0.5, 1 or 2 Hz for A, B or C.</p>
+
+    <p>Level 2 characters are nearly always right.  Level 1 are right about
+    3 times in 4, and level 0 are guesses.  With noise only, nothing reaches
+    level 2.</p>
+
+    <p>This class does not keep time.  The INO calls startMinute() at the
+    top of the minute, to about 30 ms of UT.  The sample rate must be 48 or
+    96 kHz.  Teensy 4.x.</p>
+</script>
+<script type="text/x-red" data-template-name="RadioPUA43Demodulator_F32">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
 
 <script type="text/x-red" data-help-name="RadioFT8Demodulator_F32">
-	<!-- ============   RadioFT8Demodulator_F32    ========= -->
+    <!-- ============   RadioFT8Demodulator_F32    ========= -->
     <h3>Summary</h3>
     <div class=tooltipinfo>
     <p>Receives audio, containing multiple FT8 signals, and bundles them
@@ -4374,8 +4579,343 @@ look ahead delay, as well.</p>
     </div>
 </script>
 
-<div>
-<script type="text/x-red" data-help-name="radioModulatedGenerator_F32">
+<script type="text/x-red" data-help-name="RadioQ65Modulator_F32">
+    <!-- ============   RadioQ65Modulator_F32    ========= -->
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Generates and transmits the 65-tone frequency shift keyed waveform
+    for the WSJT-X mode called Q65.
+    The data is provided by an ASCII string.  Standard QSO messages and
+    free text are supported.  All T/R periods (15, 30, 60, 120 and 300 sec)
+    and all submodes (A to E) are available.
+     </p>
+    </div>
+
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>Out 0</td><td>Q65 transmit audio or I-F</td></tr>
+    </table>
+
+    <h3>Functions</h3>
+
+    <p class=func><span class=keyword>setSampleRate_Hz</span>
+    (<strong>const float32_t</strong> &fs_Hz);</p>
+    <p class=desc>Enter the sample rate, as float32_t.  Any sample rate can be
+    used.  It applies to this class only, and does not change the system
+    audio sample rate.  It is also set by the constructor when an
+    AudioSettings_F32 object is supplied.  Not changed during a transmission.</p>
+
+    <p class=func><span class=keyword>sendData</span>
+    (<strong>const char*</strong> data, <strong>int16_t</strong> specialCase);</p>
+    <p class=desc>This defines the data to be sent and also triggers the starting time.
+    The parameter data takes a string, such as
+    "K1ABC W9XYZ RR73".  Lower case is converted to upper case.  specialCase
+    defaults to 0 and may be omitted.  The specialCase are:
+    specialCase==0 is not special at all. It converts the message to
+    tones and transmits the 85 tones in Q65 format.
+    specialCase==1 allows running of the message-to-tone conversion without
+    starting the transmission of tones.  Results are in getPayload() and getTones().
+    specialCase==2 starts the transmission of tones[]
+    without doing a message-to-tone conversion.  data is ignored and may be NULL.
+    Returns <strong>bool</strong> true if successful, false if a transmission
+    is already in progress.</p>
+
+    <p class=func><span class=keyword>Q65TransmitBusy</span>();</p>
+    <p class=desc>Returns <strong>bool</strong> true if transmission is still active.
+    Returns false if new data can be loaded.  The transmission time depends
+    on the T/R period, see Notes.</p>
+
+    <p class=func><span class=keyword>cancelTransmit</span>();</p>
+    <p class=desc>Cancels the current transmission, if active, at the next 128 sample period.
+    There is no ramp down.  This does not control PTT.  No return value.</p>
+
+    <p class=func><span class=keyword>setPeriod</span>(<strong>uint16_t</strong> seconds);</p>
+    <p class=desc>Sets the T/R period, 15, 30, 60, 120 or 300 seconds.  The
+    default is 30.  Returns <strong>bool</strong> false, and makes no change,
+    if the value is not supported or a transmission is active.
+    getPeriod() returns the current value.</p>
+
+    <p class=func><span class=keyword>setSubmode</span>(<strong>int</strong> submode);</p>
+    <p class=desc>Sets the submode, 0 to 4 for A to E, or use Q65_SUBMODE_A
+    to Q65_SUBMODE_E.  Also accepts a <strong>char</strong>, 'A' to 'E' or 'a' to 'e'.
+    Submodes A, B, C, D and E multiply the tone spacing by 1, 2, 4, 8 and 16.
+    The default is A.  Returns <strong>bool</strong> false, and makes no change,
+    if out of range or a transmission is active.  getSubmode() returns 0 to 4
+    and getSubmodeChar() returns 'A' to 'E'.</p>
+
+    <p class=func><span class=keyword>setSyncFrequency</span>(<strong>float32_t</strong> f);</p>
+    <p class=desc>Sets f, the frequency of the sync tone, tone 0, which is the
+    lowest tone.  This matches the WSJT-X "Tx" audio frequency.  Data tone k
+    (1 to 64) is at f + k*toneSpacing, so the signal occupies from f to
+    about f + 65*toneSpacing.  It may be changed at any time.  The default is
+    1000 Hz.  frequency(f) does the same, for consistency with the FT8 class.
+    getSyncFrequency() returns the current value.  No return value.</p>
+
+    <p class=func><span class=keyword>amplitude</span>(<strong>float32_t</strong> a);</p>
+    <p class=desc>Sets a, the zero-to-peak amplitude of the transmit signal.
+    The default is 1.0.  setAmplitude(a) does the same.  getAmplitude()
+    returns the current value.  No return value.</p>
+
+    <p class=func><span class=keyword>setRampTime_ms</span>(<strong>float32_t</strong> ms);</p>
+    <p class=desc>Sets the length of the raised cosine amplitude ramp at the
+    start and end of the transmission, to avoid key clicks.  0 to 100 ms,
+    the default is 20 ms.  0 gives no ramp.  Not changed during a transmission.
+    getRampTime_ms() returns the current value.</p>
+
+    <p class=func><span class=keyword>getTxDelay_ms</span>();</p>
+    <p class=desc>Returns <strong>uint16_t</strong>, the delay, in ms, from the start of the
+    T/R period to the start of audio, as used by WSJT-X.  This is 500 ms for
+    the 15 and 30 sec periods and 1000 ms for 60, 120 and 300 sec.  The INO
+    should call sendData() at this time into the period.</p>
+
+    <p class=func><span class=keyword>getModeName</span>(<strong>char*</strong> s);</p>
+    <p class=desc>Puts the mode name, as WSJT-X shows it, such as "Q65-30A",
+    into s.  s needs at least 9 characters.</p>
+
+    <p class=func><span class=keyword>getBaud</span>(),
+    <span class=keyword>getToneSpacing_Hz</span>(),
+    <span class=keyword>getBandwidth_Hz</span>(),
+    <span class=keyword>getSymbolTime_s</span>(),
+    <span class=keyword>getTxDuration_s</span>()</p>
+    <p class=desc>Each returns a <strong>float32_t</strong> derived from the period and submode:
+    the symbol rate, the tone spacing, the occupied bandwidth (65 times the
+    tone spacing), the length of one symbol and the length of the whole
+    transmission.</p>
+
+    <p class=func><span class=keyword>getSymbolNumber</span>()</p>
+    <p class=desc>Returns <strong>int16_t</strong>, the symbol being sent, 0 to 84, or -1 if idle.
+    </p>
+
+    <p class=func><span class=keyword>getPayload</span>()</p>
+    <p class=desc>Returns pointer to an array of 10 uint8_t holding the 77 bit payload.
+    </p>
+
+    <p class=func><span class=keyword>getTones</span>()</p>
+    <p class=desc>Returns pointer to an array of 85 uint8_t holding the
+    tones to be transmitted (0, 64).  Tone 0 is the sync tone.
+    </p>
+
+    <p class=func><span class=keyword>getCodeword</span>()</p>
+    <p class=desc>Returns pointer to an array of 63 uint8_t holding the
+    data symbols (0, 63), before the sync symbols are inserted.
+    </p>
+
+    <p class=func><span class=keyword>printQ65TransmitInfo</span>()</p>
+    <p class=desc>Prints the current settings and transmission status to Serial.
+    </p>
+
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; Q65Transmit</p>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; Q65TransmitNoise</p>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; Q65TransmitFading</p>
+
+    <h3>Notes</h3>
+    <p>See the library file radioQ65Modulator_F32.h for much more information,
+    references, and most importantly, credits to the WSJT-X developers
+    and others upon which this class is based.</p>
+
+    <p>The Q65 signal is 85 symbols: 22 sync symbols (tone 0) at fixed
+    positions and 63 data symbols (tones 1 to 64).  The FSK is phase
+    continuous.  The symbol rate and transmission time depend on the T/R period:</p>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Period, sec</th><th>Symbol, sec</th><th>Baud</th><th>Tx time, sec</th><th>Submode A spacing, Hz</th></tr>
+        <tr class=odd><td align=center>15</td><td align=center>0.150</td><td align=center>6.667</td><td align=center>12.75</td><td align=center>6.667</td></tr>
+        <tr class=odd><td align=center>30</td><td align=center>0.300</td><td align=center>3.333</td><td align=center>25.50</td><td align=center>3.333</td></tr>
+        <tr class=odd><td align=center>60</td><td align=center>0.600</td><td align=center>1.667</td><td align=center>51.00</td><td align=center>1.667</td></tr>
+        <tr class=odd><td align=center>120</td><td align=center>1.333</td><td align=center>0.750</td><td align=center>113.33</td><td align=center>0.750</td></tr>
+        <tr class=odd><td align=center>300</td><td align=center>3.456</td><td align=center>0.289</td><td align=center>293.76</td><td align=center>0.289</td></tr>
+    </table>
+
+    <p>Messages use the same 77-bit packing as FT8.  Standard messages
+    (two calls plus grid, report, RRR, RR73 or 73, including "CQ call grid")
+    and free text up to 13 characters are supported.  Other types, such as
+    hashed or compound calls, fall back to free text.</p>
+
+    <p> This class does not provide true (absolute) clock timing. The sendData() function
+    should be called getTxDelay_ms() after the start of the T/R period.
+    Audio output will start at the next 128 audio sample period. This
+    class does not control push-to-talk (PTT).</p>
+
+    <p>The Q65TransmitFading example uses RadioQ65ModulatorFading_F32, a
+    test-only class derived from this one, that adds simulated Rayleigh
+    fading and Doppler spread.  It has all of the functions above.
+    For on-the-air use, use RadioQ65Modulator_F32.</p>
+
+</script>
+<script type="text/x-red" data-template-name="RadioQ65Modulator_F32">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/x-red" data-help-name="RadioQ65Demodulator_F32">
+	<!-- ============   RadioQ65Demodulator_F32    ========= -->
+    <h3>Summary</h3>
+    <div class=tooltipinfo>
+    <p>Receives audio containing Q65 signals (the WSJT-X weak signal mode)
+    and decimates it to 6 kHz into a ring buffer.  The companion class
+    RadioQ65Decoder, called from loop(), computes the spectra, finds and
+    decodes the signals.  All Q65 periods (15 to 300 s) and submodes
+    (A to E) are supported, with a priori (AP) decoding, list decoding,
+    message averaging and Doppler spread measurement.
+     </p>
+    </div>
+
+    <h3>Audio Connections</h3>
+    <table class=doc align=center cellpadding=3>
+        <tr class=top><th>Port</th><th>Purpose</th></tr>
+        <tr class=odd><td align=center>In 0</td><td>Q65 receive audio</td></tr>
+    </table>
+
+    <h3>Functions, RadioQ65Demodulator_F32</h3>
+
+    <p class=func><span class=keyword>begin</span>
+    (<strong>uint32_t</strong> ringSize);</p>
+    <p class=desc>Allocates the ring buffer of 6 kHz samples, stored as int16_t.
+    The default, 32768, holds 5.46 seconds and uses 64 kBytes.  Use 65536
+    for 120 and 300 s periods.  Returns <strong>bool</strong> false if the
+    memory is not available or the sample rate is not supported.
+    Call in setup().  It may be called again to change the size.</p>
+
+    <p class=func><span class=keyword>setSampleRate_Hz</span>
+    (<strong>const float32_t</strong> &fs_Hz);</p>
+    <p class=desc>The two values are 48000.0 and 96000.0.  This applies to
+    this class only.  Normally set by the AudioSettings_F32 constructor.</p>
+
+    <p class=func><span class=keyword>getRing</span>();</p>
+    <p class=desc>Returns a pointer to the ring buffer.  Used to construct the
+    decoder:  RadioQ65Decoder Q65Dec(Q65Demod1.getRing());</p>
+
+    <p class=func><span class=keyword>getPeak</span>();</p>
+    <p class=desc>Returns <strong>float32_t</strong> peak level of the 6 kHz
+    signal since the last call.  With receiver noise only, about 0.05 to 0.3
+    is a good level.</p>
+
+    <p class=func><span class=keyword>enable</span>
+    (<strong>bool</strong> run);</p>
+    <p class=desc>Pauses or resumes writing to the ring buffer.  Default running.</p>
+
+    <h3>Functions, RadioQ65Decoder (not an audio class)</h3>
+
+    <p class=func><span class=keyword>setMode</span>
+    (<strong>uint16_t</strong> period, <strong>char</strong> submode);</p>
+    <p class=desc>Period 15, 30, 60, 120 or 300 s and submode 'A' to 'E'.
+    As in WSJT-X, 15 s has A to C and 30 s has A to D.  Returns
+    <strong>bool</strong> false, with no change, for any other mode.
+    Takes effect at the next startPeriod().</p>
+
+    <p class=func><span class=keyword>startPeriod</span>
+    (<strong>uint8_t</strong> parity);</p>
+    <p class=desc>Call at the start of each T/R period.  Parity, 0 or 1,
+    selects the averaging buffer for even and odd periods.  The nominal signal
+    start is 0.5 s later for 15 and 30 s periods, and 1.0 s later for longer
+    periods.</p>
+
+    <p class=func><span class=keyword>service</span>();</p>
+    <p class=desc>Call every pass through loop().  Computes spectra as samples
+    arrive.  Returns Q65_IDLE, Q65_COLLECTING, Q65_READY or Q65_ERROR.</p>
+
+    <p class=func><span class=keyword>decode</span>
+    (<strong>q65Result*</strong> results, <strong>int</strong> maxResults);</p>
+    <p class=desc>When service() returns Q65_READY, decodes the period.
+    Returns the number of results.  Each q65Result has msg, snr2500, dt, freq,
+    dopplerSpread, quality, apType (0 none, 1 CQ, 2 MyCall, 3 MyCall+DxCall,
+    4 list decode), and nAvg (periods averaged).</p>
+
+    <p class=func><span class=keyword>setRxFrequency</span>
+    (<strong>float32_t</strong> fRx, <strong>float32_t</strong> fTol);</p>
+    <p class=desc>Frequency of tone 0 (the sync tone) and tolerance, Hz.
+    Candidates here are decoded first.  AP, list decoding and averaging use
+    this window.  Default 1000 +/- 100 Hz.</p>
+
+    <p class=func><span class=keyword>setSearchBand</span>
+    (<strong>float32_t</strong> fLow, <strong>float32_t</strong> fHigh);</p>
+    <p class=desc>Range of tone 0 frequencies searched, Hz.  Default 200 to
+    2500 Hz.  All 65 tones must be within 100 to 2800 Hz.</p>
+
+    <p class=func><span class=keyword>setRxWindowOnly</span>
+    (<strong>bool</strong> rxOnly);</p>
+    <p class=desc>Search only the Rx window, like WSJT-X single decode.
+    Uses much less memory.</p>
+
+    <p class=func><span class=keyword>setDtRange</span>
+    (<strong>float32_t</strong> dtMin, <strong>float32_t</strong> dtMax);</p>
+    <p class=desc>DT range searched, seconds from the nominal start.
+    Default -1.0 to 1.0.  EME needs about -0.5 to 3.0.</p>
+
+    <p class=func><span class=keyword>setMyCall</span>, <span class=keyword>setDxCall</span>,
+    <span class=keyword>setDxGrid</span>(<strong>const char*</strong> s);</p>
+    <p class=desc>Station information for AP and list decoding.</p>
+
+    <p class=func><span class=keyword>setMaxAP</span>
+    (<strong>uint8_t</strong> ap);</p>
+    <p class=desc>Maximum AP type, 0 (off) to 3.  Default 3.</p>
+
+    <p class=func><span class=keyword>enableListDecoding</span>
+    (<strong>bool</strong> on);</p>
+    <p class=desc>List decoding of the messages expected from DxCall to
+    MyCall.  Default on.</p>
+
+    <p class=func><span class=keyword>enableAveraging</span>
+    (<strong>bool</strong> on);
+    <span class=keyword>clearAverage</span>();
+    <span class=keyword>setAutoClearAverage</span>(<strong>bool</strong> on);</p>
+    <p class=desc>Message averaging over periods of the same parity, in the
+    Rx window.  Default off.  Auto clear after a decode is default on.</p>
+
+    <p class=func><span class=keyword>setMaxCandidates</span>
+    (<strong>uint8_t</strong> n);
+    <span class=keyword>setSpreadTries</span>(<strong>uint8_t</strong> n);</p>
+    <p class=desc>Signals decoded per period (default 8) and Doppler
+    spread widths tried per signal (default 4).  Reduce these to shorten the
+    decode time, mostly for 15 s periods.</p>
+
+    <p class=func><span class=keyword>setTimeStepsPerSymbol</span>
+    (<strong>uint8_t</strong> n);
+    <span class=keyword>setFreqBinWidth</span>(<strong>uint8_t</strong> halfBins);</p>
+    <p class=desc>Spectra resolution in time (2, 4, or 0 for automatic) and
+    frequency (1, 2, 4, or 0 for automatic).  Automatic uses the best that
+    fits in memory.</p>
+
+    <p class=func><span class=keyword>printInfo</span>();</p>
+    <p class=desc>Prints the configuration, memory use, decode time and the
+    reason for any error to Serial.</p>
+
+    <h3>Examples</h3>
+    <p class=exam>File &gt; Examples &gt; OpenAudio_ArduinoLibrary &gt; Q65Receive
+    </p>
+
+    <h3>Notes</h3>
+    <p>See the library files radioQ65Demodulator_F32.h and radioQ65Decoder.h
+    for much more information, measured performance, and the credits to
+    Joe Taylor K1JT and Nico Palermo IV3NWV, who designed Q65, and to
+    Karlis Goba for the message packing code.  The Q65 receive classes are
+    licensed under the GNU GPL v3.</p>
+
+    <p>This class does not provide true (absolute) clock timing.  The
+    sketch calls startPeriod() at the start of each T/R period.</p>
+
+    <p>If a Teensy 4.1 has PSRAM, the spectra and averaging buffers go
+    there, allowing full-band searches in all modes.  Without PSRAM the
+    search is reduced to the Rx window, when needed, so that 120 and 300 s
+    periods always work.</p>
+
+    <p>The 6 kHz sample rate limits signals to 2800 Hz.  For the 1733 Hz
+    wide submodes, 15C, 30D and 60E, tone 0 must be below about 1090 Hz.</p>
+
+    <p>This runs on T4.x only.</p>
+
+</script>
+<script type="text/x-red" data-template-name="RadioQ65Demodulator_F32">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+    <script type="text/x-red" data-help-name="radioModulatedGenerator_F32">
 <!-- ============   radioModulatedGenerator_F32    ========= -->
     <h3>Summary</h3>
     <div class=tooltipinfo>
@@ -5582,16 +6122,10 @@ isBothThreshold
     </table>
     <h3>Functions</h3>
     <p class=func><span class=keyword>available</span>();</p>
-    <p class=desc>Returns true each time new peak data is available.</p>
- 
-    <p class=func><span class=keyword>getCount</span>();</p>
-    <p class=desc>Returns the number of blocks that have been included in the peak
-    data that is currently available.  Each block is many measurements, typically 128.
+    <p class=desc>Returns true each time new peak data is available.
     </p>
-    
     <p class=func><span class=keyword>read</span>();</p>
-    <p class=desc>Read the highest peak amplitude value since the last read. Calling
-    this function also starts a new peak analysis, and can be used for that.
+    <p class=desc>Read the highest peak amplitude value since the last read.
     </p>
     <p class=func><span class=keyword>readPeakToPeak</span>();</p>
     <p class=desc>Read the highest peak-to-peak amplitude since the last read.
@@ -5631,13 +6165,6 @@ isBothThreshold
     <p class=func><span class=keyword>available</span>();</p>
     <p class=desc>Returns true if new RMS data is available.
     </p>
-     
-    <p class=func><span class=keyword>getCount</span>();</p>
-    <p class=desc>Returns the number of blocks that have been averaged in the rms
-    data that is currently available.  Each block is many measurements, typically 128.
-    </p>
-    
-    
     <p class=func><span class=keyword>read</span>();</p>
     <p class=desc>Read the new RMS value.
 
