@@ -64,6 +64,7 @@
 #include "AudioFilterEqualizer_F32.h"
 #include "AudioFilterFIRGeneral_F32.h"
 #include "radioCWModulator_F32.h"
+#include "radioCWDemodulator_F32.h"
 #include "AudioAnalyzeMorse_F32.h"
 #include "radioCESSBtransmit_F32.h"
 #include "radioCESSB_Z_transmit_F32.h"
