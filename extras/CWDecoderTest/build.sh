@@ -14,6 +14,6 @@ mkdir -p bin/libsrc
 cp stub/* bin/libsrc/
 cp $LIB/radioCWDemodulator_F32.h $LIB/radioCWDemodulator_F32.cpp bin/libsrc/
 $CXX -Wno-unused-parameter -Wno-unused-variable -Istub -Ibin/libsrc -Isrc -I$LIB -o bin/cwdecode \
-     src/cwdecode.cpp src/decoders.cpp src/dec_baseline.cpp src/dec_cwdemod.cpp \
-     $LIB/AudioAnalyzeMorse_F32.cpp bin/libsrc/radioCWDemodulator_F32.cpp
+     src/cwdecode.cpp src/decoders.cpp src/dec_cwdemod.cpp \
+     bin/libsrc/radioCWDemodulator_F32.cpp
 echo "Built bin/cwsim bin/cwscore bin/cwdecode"

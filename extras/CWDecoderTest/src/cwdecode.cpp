@@ -1,7 +1,7 @@
 // cwdecode.cpp  CW decoder test harness: run a decoder on a WAV file.
 // MIT License.  Copyright (c) 2026 Bob Larkin.
 //
-//   cwdecode [-d baseline] [-pitch 600] [-min 5] [-max 60] [-t] in.wav > out.txt
+//   cwdecode [-d cwdemod] [-pitch 600] [-min 5] [-max 60] [-t] in.wav > out.txt
 //
 // The WAV file is fed to the decoder in 128-sample blocks, as on the
 // Teensy, followed by 3 s of silence so the last characters come out.
@@ -16,7 +16,7 @@
 #include "decoder.h"
 
 int main(int argc, char** argv) {
-   std::string dname = "baseline", file;
+   std::string dname = "cwdemod", file;
    float pitch = 600.0f, minW = 5.0f, maxW = 60.0f;
    bool times = false;
    for(int i=1; i<argc; i++)

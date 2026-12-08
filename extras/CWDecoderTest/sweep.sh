@@ -1,11 +1,11 @@
 #!/bin/bash
 # sweep.sh  Character error rate of a decoder against SNR, for several fists.
 #   ./sweep.sh [decoder] [seeds] [-- extra cwdecode options]
-#   ./sweep.sh baseline 3 -- -min 10 -max 30
+#   ./sweep.sh cwdemod 3 -- -min 10 -max 30
 # Random 5 character groups (no help from language), about a minute each.
 # Prints two tables: CER-nosp (characters alone) and CER (with word spaces).
 cd "$(dirname "$0")"
-DEC=${1:-baseline}; SEEDS=${2:-3}; shift 2 2>/dev/null
+DEC=${1:-cwdemod}; SEEDS=${2:-3}; shift 2 2>/dev/null
 [ "$1" == "--" ] && shift
 EXTRA="$*"
 SNRS="-18 -15 -12 -9 -6 -3 0 5 10 99"

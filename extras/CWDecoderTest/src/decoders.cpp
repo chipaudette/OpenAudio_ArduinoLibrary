@@ -1,14 +1,12 @@
 // decoders.cpp  CW decoder test harness: the list of decoders under test.
-// To add one, wrap it in a Decoder (see dec_baseline.cpp) and add it here.
+// To add one, wrap it in a Decoder (see dec_cwdemod.cpp) and add it here.
 #include <cstdio>
 #include "decoder.h"
 
-Decoder* makeBaseline(void);
 Decoder* makeCWDemod(void);
 
 struct Entry { const char* name; Decoder* (*make)(void); const char* about; };
 static const Entry table[] = {
-   {"baseline", makeBaseline, "AudioAnalyzeMorse_F32 experiment, with a Q 3.5 bandpass"},
    {"cwdemod",  makeCWDemod,  "radioCWDemodulator_F32, the library class"},
    };
 

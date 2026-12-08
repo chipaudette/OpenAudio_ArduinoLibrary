@@ -15,7 +15,7 @@ before and while it becomes an OpenAudio_ArduinoLibrary class. It sits in
 
 ```bash
 ./build.sh
-./sweep.sh baseline 3
+./sweep.sh cwdemod 3
 ```
 
 The sweep's work files go in `work/`. `bin/` and `work/` are in `.gitignore`.
@@ -57,7 +57,7 @@ bin/cwscore truth.txt decoded.txt -v
 
 ## Adding a decoder
 
-1. Wrap it in the `Decoder` interface in `src/decoder.h`. `src/dec_baseline.cpp` shows how.
+1. Wrap it in the `Decoder` interface in `src/decoder.h`. `src/dec_cwdemod.cpp` shows how.
 2. List it in `src/decoders.cpp` and add its files to `build.sh`.
 
 A library class compiles unchanged against the PC stand-ins in `stub/` (Arduino.h, arm_math.h, AudioStream_F32.h). The harness gives it blocks with `feed()`, which calls the class's own `update()`.
@@ -103,32 +103,13 @@ breakdown follows detection theory: about -9 dB at 20 WPM, -6 dB at 40,
   30 WPM and -6 dB): 1.6% CER, word spaces included.
 - Farnsworth, 13 WPM characters with 7 WPM overall spacing, 0 dB: no errors;
   reports 14.1 and 7.2 WPM.
-- Fading, 20 WPM, cwdemod / baseline (10-30 WPM), CER-nosp %:
+- Fading, 20 WPM, CER-nosp %:
 
 | Doppler spread | +10 dB | 0 dB | -3 dB |
 |---|---|---|---|
-| 0.1 Hz (slow, deep QSB) | 14 / 32 | 60 / 72 | 88 / 95 |
-| 0.3 Hz | 16 / 43 | 25 / 74 | 39 / 101 |
-| 1 Hz | 42 / 84 | 59 / 102 | 68 / 109 |
-| 2 Hz | 74 / 121 | 96 / 132 | 100 / 135 |
+| 0.1 Hz (slow, deep QSB) | 14 | 60 | 88 |
+| 0.3 Hz | 16 | 25 | 39 |
+| 1 Hz | 42 | 59 | 68 |
+| 2 Hz | 74 | 96 | 100 |
 
 Fading is the main thing still to improve.
-
-## Baseline: the AudioAnalyzeMorse_F32 experiment
-
-The baseline is the experimental decoder in the library root, with the Q 3.5 bandpass of its example in front. Character error rate, % (CER-nosp), 2 seeds, a speed range of 10 to 30 WPM:
-
-| fist | −9 dB | −3 dB | 0 dB | +5 dB | +10 dB | no noise |
-|---|---|---|---|---|---|---|
-| ideal 20 WPM | 94 | 111 | 29 | 4 | 0 | 0 |
-| straight key 15 | 93 | 127 | 55 | 8 | 4 | 4 |
-| bug 25 | 92 | 93 | 38 | 16 | 16 | 15 |
-| 40 WPM | 96 | 88 | 93 | 92 | 89 | 90 (above its 30 WPM limit) |
-| slow 8 | 159 | 313 | 90 | 20 | 1 | 1 |
-| 20 WPM, 2 Hz fading | 94 | 137 | 137 | 125 | 126 | 123 |
-
-Over 100% means many inserted characters from noise.
-
-- With the 5 to 60 WPM range asked of the new decoder, it fails even on a clean 20 WPM signal, because it can't find the speed.
-- It never prints word spaces.
-- The QSO script (`texts/qso_script.txt`, three stations) scores 120% or worse.
