@@ -1,0 +1,7 @@
+# Two stations, different fists and pitches: tests acquiring a new station.
+# key=value ... | text      (see cwsim with no arguments for the keys)
+wpm=22 jitter=0.04 pitch=600 snr=0 | CQ CQ CQ DE K7ABC K7ABC K
+wpm=16 dash=3.6 weight=0.15 jitter=0.14 sdrift=0.08 ccs=3.8 cws=8 pitch=640 snr=-3 gap=1.5 | K7ABC DE N0XYZ N0XYZ <KN>
+wpm=22 jitter=0.04 pitch=600 snr=0 gap=1.0 | N0XYZ DE K7ABC GM TNX CALL UR RST 579 579 NAME BOB BOB QTH OREGON <BT> HW? N0XYZ DE K7ABC <KN>
+wpm=16 dash=3.6 weight=0.15 jitter=0.14 sdrift=0.08 ccs=3.8 cws=8 pitch=640 snr=-3 gap=1.2 | R R K7ABC DE N0XYZ GM BOB UR 599 NAME AL QTH IOWA RIG 100W ANT DIPOLE <BT> K7ABC DE N0XYZ <KN>
+wpm=30 bug=1 dash=3.9 jitter=0.1 ccs=2.6 cws=6 pitch=580 snr=-6 gap=2.0 | K7ABC DE W9BUG QRL? 73 <SK>
