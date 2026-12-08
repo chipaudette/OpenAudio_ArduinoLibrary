@@ -46,8 +46,12 @@ var RED = (function() {
 	});
 	function make_name(n) {
 		var name = (n.name ? n.name : n.id);
+		// Constructor arguments, if any, are left as they are
+		var paren = name.indexOf("(");
+		var args = (paren > 0) ? name.substring(paren) : "";
+		if (paren > 0) name = name.substring(0, paren);
 		name = name.replace(" ", "_").replace("+", "_").replace("-", "_");
-		return name
+		return name + args;
 	}
 	function save(force) {
 		RED.storage.update();
@@ -93,8 +97,8 @@ var RED = (function() {
 									cpp += "AudioConnection_F32          patchCord" + cordcount + "(";
 									var src = RED.nodes.node(n.id);
 									var dst = RED.nodes.node(parts[0]);
-									var src_name = make_name(src);
-									var dst_name = make_name(dst);
+									var src_name = make_name(src).split("(")[0];
+									var dst_name = make_name(dst).split("(")[0];
 									if (j == 0 && parts[1] == 0 && src && src.outputs == 1 && dst && dst._def.inputs == 1) {
 										cpp += src_name + ", " + dst_name;
 									} else {

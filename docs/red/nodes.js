@@ -70,7 +70,14 @@ RED.nodes = (function() {
 
 	function getUniqueName(n) {
 		var newName = n.name;
+		var args = "";
 		if (typeof newName === "string") {
+			// Constructor arguments, like in1(audio_settings), stay at the end
+			var paren = newName.indexOf("(");
+			if (paren > 0 && RED.nodes.namedNode(newName) !== null) {
+				args = newName.substring(paren);
+				newName = newName.substring(0, paren);
+			}
 			var parts = newName.match(/(\d*)$/);
 			var count = 0;
 			var base = newName;
@@ -78,12 +85,12 @@ RED.nodes = (function() {
 				count = isNaN(parseInt(parts[1])) ? 0 : parseInt(parts[1]);
 				base = newName.replace(count, "");
 			}
-			while (RED.nodes.namedNode(newName) !== null) {
+			while (RED.nodes.namedNode(newName + args) !== null) {
 				count += 1;
 				newName = base + count;
 			}
 		}
-		return newName;
+		return (typeof newName === "string") ? newName + args : newName;
 	}
 
 	function getType(type) {
@@ -360,6 +367,7 @@ RED.nodes = (function() {
 		var newNodes = [];
 		var cables = [];
 		var words = [];
+		var cppNodes = {};	// new nodes, by the name used in the INO
 
 		const NODE_COMMENT	= "//";
 		const NODE_AC		= "AudioConnection_F32";
@@ -406,11 +414,8 @@ RED.nodes = (function() {
 			} else {
 				var names = [];
 				var yPos = [];
-				if (name.indexOf(",") >= 0) {
-					names = name.split(",");
-				} else {
-					names.push(name);
-				}
+				// Split a list of names, but not at commas inside constructor arguments
+				names = name.split(/,(?![^(]*\))/);
 				for (var n = 0; n < names.length; n++) {
 					name = names[n].trim();
 					var gap = 10;
@@ -421,7 +426,9 @@ RED.nodes = (function() {
 					var newY = parseInt(coords ? coords[1] : 0);
 					//newY = newY == 0 ? lastY + (dH * n) + gap : newY;
 					//lastY = Math.max(lastY, newY);
-					var node = new Object({"order": n, "id": name, "name": name, "type": type, "x": newX, "y": newY, "z": 0, "wires": []});
+					// The connections use the name without any constructor arguments
+					var cppId = $.trim(name.split("(")[0]);
+					var node = new Object({"order": n, "id": cppId, "name": name, "type": type, "x": newX, "y": newY, "z": 0, "wires": []});
 					// netter solution: create new id
 					if (RED.nodes.node(node.id) !== null) {
 						node.z = RED.view.getWorkspace();
@@ -429,17 +436,14 @@ RED.nodes = (function() {
 						node.name = getUniqueName(node);
 					}
 					newNodes.push(node);
+					// The id may have been changed, so remember it for the connections
+					cppNodes[cppId] = node;
 				}
 			}
 		};
 
 		var findNode = function(name) {
-			var len = newNodes.length;
-			for (var key = 0; key < len; key++) {
-				if (newNodes[key].id == name) {
-					return newNodes[key];
-				}
-			}
+			return cppNodes.hasOwnProperty(name) ? cppNodes[name] : undefined;
 		};
 
 		var linkCables = function(cables) {
@@ -457,9 +461,10 @@ RED.nodes = (function() {
 				// to the inputs describend by text
 				var currNode = findNode($.trim(conn[0]));
 				var idx = parseInt($.trim(conn[1]));
-				if (currNode) {
-					if ($.trim(conn[2]) != "" && $.trim(conn[3]) != "") {
-						var wire = $.trim(conn[2]) + ":" + $.trim(conn[3]);
+				var destNode = findNode($.trim(conn[2]));
+				if (currNode && destNode) {
+					if ($.trim(conn[3]) != "") {
+						var wire = destNode.id + ":" + $.trim(conn[3]);
 						var tmp = currNode.wires[idx] ? currNode.wires[idx] : [];
 						tmp.push(wire);
 						currNode.wires[idx] = tmp;
@@ -658,14 +663,21 @@ RED.nodes = (function() {
 					}
 				}
 			}
+			var badPorts = 0;
 			for (i=0;i<new_nodes.length;i++) {
 				n = new_nodes[i];
 				for (var w1=0;w1<n.wires.length;w1++) {
 					var wires = (n.wires[w1] instanceof Array)?n.wires[w1]:[n.wires[w1]];
 					for (var w2=0;w2<wires.length;w2++) {
+						if (!wires[w2]) continue;	// this output is not used
 						var parts = wires[w2].split(":");
 						if (parts.length == 2 && parts[0] in node_map) {
 							var dst = node_map[parts[0]];
+							// Skip wires to ports that do not exist, as these prevent Export
+							if (w1 >= n.outputs || Number(parts[1]) >= dst._def.inputs) {
+								badPorts++;
+								continue;
+							}
 							var link = {source:n,sourcePort:w1,target:dst,targetPort:parts[1]};
 							addLink(link);
 							new_links.push(link);
@@ -673,6 +685,9 @@ RED.nodes = (function() {
 					}
 				}
 				delete n.wires;
+			}
+			if (badPorts > 0) {
+				RED.notify("<strong>Note</strong>: " + badPorts + " wire(s) not imported, as the input or output does not exist.", "warning");
 			}
 			return [new_nodes,new_links];
 		} catch(error) {
