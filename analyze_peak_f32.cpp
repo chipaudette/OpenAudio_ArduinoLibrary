@@ -50,6 +50,7 @@ void AudioAnalyzePeak_F32::update(void) {
 		// Start new collection of min_sample and max_sample
 		min_sample = blockIn->data[0];
         max_sample = blockIn->data[0];
+        just_read = false;
     }
     
 	p = blockIn->data;
@@ -69,9 +70,8 @@ void AudioAnalyzePeak_F32::update(void) {
  }
 
 float AudioAnalyzePeak_F32::read(void)  {
-	    // Tell update to start new
-	    just_read = true;
         __disable_irq();
+        just_read = true;   // Tell update to start new
         float32_t min = min_sample;
         float32_t max = max_sample;
         __enable_irq();
@@ -83,8 +83,8 @@ float AudioAnalyzePeak_F32::read(void)  {
     }
     
 float AudioAnalyzePeak_F32:: readPeakToPeak(void) {
-	    just_read = true;
         __disable_irq();
+        just_read = true;
         float32_t min = min_sample;
         float32_t max = max_sample;
         __enable_irq();
