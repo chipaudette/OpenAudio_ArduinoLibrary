@@ -211,11 +211,11 @@ void AudioAnalyzeFFT4096_IQEM_F32::update(void)  {
                }
             else {               // No averaging
                if(outputType==FFT_RMS)
-                  *(pOutput+i) = sqrtf(*(pFFT_buffer+ii));
+                  *(pOutput+i) = sqrtf(*(pFFT_buffer+ii+4096));
                else if(outputType==FFT_POWER)
-                  *(pOutput+i) = *(pFFT_buffer+ii);
+                  *(pOutput+i) = *(pFFT_buffer+ii+4096);
                else if(outputType==FFT_DBFS)
-                  *(pOutput+i) = 10.0f*log10f(*(pFFT_buffer+ii))-66.23f;
+                  *(pOutput+i) = 10.0f*log10f(*(pFFT_buffer+ii+4096))-66.23f;
                }  // End, no averaging
 	       }  // End of "over all i"
          }  // end of Average is Finished
@@ -251,11 +251,11 @@ void AudioAnalyzeFFT4096_IQEM_F32::update(void)  {
                 }
             else {                     // No averaging being done
                if(outputType==FFT_RMS)
-                  *(pOutput+i) = sqrtf(*(pFFT_buffer+ii+2048));
+                  *(pOutput+i) = sqrtf(*(pFFT_buffer+ii-2048));
                else if(outputType==FFT_POWER)
-                  *(pOutput+i) = *(pFFT_buffer+ii+2048);
+                  *(pOutput+i) = *(pFFT_buffer+ii-2048);
                else if(outputType==FFT_DBFS)
-                  *(pOutput+i) = 10.0f*log10f(*(pFFT_buffer+ii+2048))-66.23f;
+                  *(pOutput+i) = 10.0f*log10f(*(pFFT_buffer+ii-2048))-66.23f;
                else
                    *(pOutput+i) = 0.0f;
                 }

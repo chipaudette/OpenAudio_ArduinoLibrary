@@ -134,6 +134,7 @@
  *   when building the INO.
  *
  *   22 Feb 2022 Fixed xAxis error, twice!
+ *    8 Dec 2026 Fixed xAxis halves exchanged when constructed without sumsq.
  */
  /*  Info:
   * __MK20DX128__ T_LC;  __MKL26Z64__ T3.0;  __MK20DX256__T3.1 and T3.2
